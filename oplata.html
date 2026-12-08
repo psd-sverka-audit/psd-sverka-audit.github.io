@@ -87,6 +87,13 @@ footer a{color:var(--ink)}
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114950826,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114950826" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<script>(function(){var ID=114950826;function g(n){try{ym(ID,'reachGoal',n)}catch(e){}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
+if(h.indexOf('wa.me/')>-1)g('whatsapp');else if(h.indexOf('t.me/smeta_lupa_bot')>-1)g('bot');else if(h.indexOf('akt-obrazec.pdf')>-1)g('akt_obrazec');else if(h.indexOf('chek-list.pdf')>-1)g('cheklist');},true);
+document.addEventListener('submit',function(e){var f=e.target;if(!f.action||f.action.indexOf('/zayavka')<0||f.dataset.sent)return;
+var s=f.querySelector('[name=_subject]');var n=(s&&/ЧЕК-ЛИСТ/i.test(s.value))?'cheklist':'zayavka';
+e.preventDefault();f.dataset.sent='1';var done=false;function go(){if(!done){done=true;f.submit();}}
+try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</script>
 <!-- /Yandex.Metrika counter -->
 </head>
 <body>

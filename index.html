@@ -33,753 +33,469 @@
 }
 </script>
 <!-- /SEO-BLOK -->
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&family=PT+Mono&display=swap&subset=cyrillic">
 <style>
+:root{
+  --bg:#0b1017;
+  --panel:#131b26;
+  --panel-2:#1a2433;
+  --ink:#f1f5f9;
+  --muted:#94a3b8;
+  --dim:#64748b;
+  --line:#263346;
+  --amber:#f59e0b;
+  --amber-ink:#0b1017;
+  --crimson:#ef4444;
+  --crimson-bg:rgba(239,68,68,.12);
+  --amber-bg:rgba(245,158,11,.12);
+  --emerald:#10b981;
+  --f-sans:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --f-mono:Consolas,"Courier New",monospace;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-section[id],header[id]{scroll-margin-top:80px}
-body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;counter-reset:sec}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:var(--f-head);text-wrap:balance;margin:0}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--f-sans);font-size:16px;line-height:1.55;
+  padding-bottom:74px;
+}
+@media(min-width:769px){body{padding-bottom:0}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+@media(max-width:600px){.wrap{padding:0 15px}}
+h1,h2,h3{margin:0;letter-spacing:-.015em}
 p{margin:0}
-.muted{color:var(--ink-2)}
-section>.wrap>.eyebrow{counter-increment:sec}
-nav{position:sticky;top:0;z-index:20}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.logo{text-decoration:none;color:inherit}
-nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0}
-nav li a{text-decoration:none}
-.бург{display:none;cursor:pointer;font:inherit}
-@media (max-width:720px){nav ul{display:none}
-  .бург{display:inline-flex;align-items:center;gap:8px}
-  nav .wrap{flex-wrap:wrap;height:auto;min-height:60px;padding-block:8px;gap:8px}
-  nav ul.открыто{display:flex;flex-direction:column;gap:0;width:100%;order:5;margin-top:6px}
-  nav ul.открыто li a{display:block;padding:12px 2px;font-size:17px}
-  nav .logo{flex:1 1 0;min-width:0;line-height:1.2;font-size:13px!important}
-  nav .btn.small{padding:9px 12px}}
-.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer;font-family:inherit;border:0;line-height:1.2}
-.btn svg{width:20px;height:20px;fill:currentColor;flex:none}
-.btn:focus-visible,.tab:focus-visible,.seg button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-@media (max-width:860px){.hero{grid-template-columns:1fr;gap:36px}}
-.seg{display:inline-flex}
-.seg button{border:0;background:transparent;font:inherit;cursor:pointer}
-.demo ul{list-style:none;margin:0;padding:0;display:grid}
-.demo li{display:flex;justify-content:space-between;gap:12px;transition:background .25s,color .25s,box-shadow .25s}
-.demo li .v{font-family:var(--f-num);white-space:nowrap}
-.demo .note{min-height:2.6em}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media (max-width:860px){.grid3{grid-template-columns:1fr}}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-@media (max-width:860px){.grid2{grid-template-columns:1fr}}
-.связь{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:28px 0 18px}
-.связь .wa{order:1}.связь .tg{order:2}.связь .of{order:3}
-.facts{display:grid;grid-template-columns:repeat(3,1fr)}
-@media (max-width:720px){.facts{grid-template-columns:1fr}}
-.fact b,.fact span{display:block}
-tr.ещё{display:none}
-table.развёрнута tr.ещё{display:table-row}
-.показать{font:inherit;font-size:15px;background:none;border:0;border-bottom:1px dashed currentColor;cursor:pointer;padding:0}
-.tabs{display:flex;overflow-x:auto}
-.tab{border:0;background:transparent;font:inherit;cursor:pointer;white-space:nowrap}
-.panel{display:none}
-.panel[data-active]{display:block}
-.tbl{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:760px}
-th,td{text-align:left;vertical-align:top;padding:12px 14px}
-td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
-.pill{display:inline-block;white-space:nowrap}
-@media (max-width:720px){
-  table,tbody{display:block;width:100%;min-width:0;font-size:15.5px}
-  thead{display:none}
-  .tabs{flex-wrap:wrap;overflow:visible}
-  .tab{flex:1 1 auto;text-align:center}
-  tr{display:block;padding:14px 16px;border-bottom:1px solid var(--line)}
-  tr:last-child{border-bottom:0}
-  td{display:block;padding:5px 0!important;border:0!important;white-space:normal!important}
-  td:before{content:attr(data-label);display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:2px;font-family:var(--f-body)}
-  td:first-child{font-weight:600;font-size:17px;padding-bottom:8px!important}
-  td:first-child:before{display:none}
+a{color:var(--amber)}
+
+/* Шапка */
+.top{
+  border-bottom:1px solid var(--line);
+  background:rgba(11,16,23,.92);backdrop-filter:blur(8px);
+  position:sticky;top:0;z-index:25;
 }
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
-@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.steps{grid-template-columns:1fr}}
-.step{counter-increment:s;position:relative}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top-in{
+  display:flex;align-items:center;justify-content:space-between;
+  min-height:62px;gap:14px;
+}
+.brand{
+  display:flex;align-items:center;gap:10px;text-decoration:none;
+  color:var(--ink);font-weight:700;font-size:16px;
+}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber)}
+.nav{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:14px}
+.nav a{color:var(--muted);text-decoration:none}
+.nav a:hover{color:var(--ink)}
+@media(max-width:860px){.nav{display:none}}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 22px;border-radius:6px;border:1px solid var(--amber);
+  background:var(--amber);color:var(--amber-ink);font:inherit;
+  font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;
+  transition:filter .15s,background .15s;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--muted);background:var(--panel)}
+.btn-sm{padding:8px 13px;font-size:13.5px}
+
+/* Центрированный экран-радар (как сервис проверки контрагентов, только для смет ЕИС) */
+.hero{
+  padding:46px 0 42px;
+  background:radial-gradient(circle at 50% 0%,rgba(245,158,11,.11),transparent 58%);
+  border-bottom:1px solid var(--line);
+}
+.hero-center{max-width:880px;margin:0 auto;text-align:center}
+.pill-top{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:5px 13px;border-radius:99px;border:1px solid var(--line);
+  background:var(--panel);font-family:var(--f-mono);font-size:12px;color:var(--amber);
+  margin-bottom:16px;
+}
+h1{font-size:clamp(28px,4.4vw,48px);line-height:1.1;font-weight:800}
+h1 span{color:var(--amber)}
+.hero-lead{
+  color:var(--muted);font-size:17.5px;max-width:38em;margin:16px auto 26px;
+}
+
+/* Поисковая панель ввода номера закупки в центре первого экрана */
+.radar-bar{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:16px;text-align:left;box-shadow:0 18px 40px rgba(0,0,0,.45);
+}
+.radar-grid{
+  display:grid;grid-template-columns:1.25fr 1fr auto;gap:10px;
+}
+@media(max-width:740px){.radar-grid{grid-template-columns:1fr}}
+.radar-grid input{
+  width:100%;padding:13px 14px;border-radius:6px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);font:inherit;font-size:15px;
+}
+.radar-grid input:focus{outline:2px solid var(--amber);border-color:transparent}
+.radar-sub{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+  gap:10px;margin-top:11px;font-size:12.5px;color:var(--dim);
+}
+.radar-sub label{display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--muted)}
+.msg-ok{
+  display:none;margin-top:10px;padding:10px 12px;border-radius:6px;
+  border:1px solid var(--emerald);background:rgba(16,185,129,.12);color:#a7f3d0;font-size:13.5px;
+}
+
+/* Рентген реального лота сразу под строкой поиска */
+.xray{
+  margin-top:28px;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:20px 22px;text-align:left;
+}
+.xray-head{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+  gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px;
+}
+.xray-head b{font-size:15.5px}
+.xray-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.xray-bars{grid-template-columns:1fr}}
+.xcard{
+  background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:15px;
+}
+.xcard.red{border-left:3px solid var(--crimson)}
+.xcard.amb{border-left:3px solid var(--amber)}
+.xcard small{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);text-transform:uppercase}
+.xcard .val{display:block;font-family:var(--f-mono);font-size:23px;font-weight:700;margin:4px 0 6px}
+.xcard.red .val{color:#fca5a5}
+.xcard.amb .val{color:#fcd34d}
+.xcard p{font-size:13.5px;color:var(--muted);line-height:1.42}
+
+section{padding:54px 0;border-bottom:1px solid var(--line)}
+@media(max-width:680px){section{padding:38px 0}}
+.eyebrow{font-family:var(--f-mono);font-size:12px;color:var(--amber);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+h2{font-size:clamp(23px,3vw,34px);margin-bottom:12px}
+.sub{color:var(--muted);max-width:46em;margin-bottom:26px}
+
+/* Два окна времени: до заявки и после подписи */
+.windows{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.windows{grid-template-columns:1fr}}
+.win{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px}
+.win h3{font-size:20px;margin-bottom:10px;color:var(--amber)}
+.win p{color:var(--muted);font-size:15px;margin-bottom:10px}
+.win ul{margin:0;padding-left:18px;color:var(--ink);font-size:14.5px}
+.win li{margin-bottom:6px}
+
+/* 4 реальных перехвата */
+.log-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:820px){.log-grid{grid-template-columns:1fr}}
+.log-item{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.log-top{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-mono);font-size:12px;color:var(--amber);margin-bottom:8px}
+.log-item h3{font-size:18.5px;margin-bottom:8px}
+.log-item p{font-size:14.5px;color:var(--muted)}
+
+/* Калькулятор порога падения на аукционе */
+.calc-wrap{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:24px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;
+}
+@media(max-width:840px){.calc-wrap{grid-template-columns:1fr;padding:18px}}
+.sl{margin-bottom:14px}
+.sl label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+.sl span{font-family:var(--f-mono);color:var(--amber)}
+.sl input{width:100%;accent-color:var(--amber)}
+.meter-box{
+  background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:20px;
+}
+.meter-box .num-big{font-family:var(--f-mono);font-size:32px;font-weight:700;color:#fca5a5;margin:6px 0 10px}
+
+/* Тарифная лестница */
+.steps-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:880px){.steps-3{grid-template-columns:1fr}}
+.scard{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:22px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.scard.hot{border-color:var(--amber)}
+.sprice{font-family:var(--f-mono);font-size:28px;font-weight:700;margin:10px 0 4px}
+.sterm{font-size:13px;color:var(--amber);margin-bottom:14px}
+.scard ul{margin:0 0 18px;padding-left:18px;color:var(--muted);font-size:14.5px}
+.scard li{margin-bottom:7px}
+
+details{
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  padding:0 18px;margin-bottom:10px;
+}
+summary{
+  padding:15px 0;font-weight:600;cursor:pointer;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;
+}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";flex:none}
-details[open] summary:after{content:"–"}
-details p{max-width:62em}
-.final .card{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
-@media (max-width:860px){.final .card{grid-template-columns:1fr}}
-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 16px;display:none;z-index:30}
-.sticky .btn{width:100%;justify-content:center}
-@media (max-width:720px){.sticky{display:block}body{padding-bottom:76px}}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.demo li{transition:none}}
-.кнопки{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.форма{max-width:680px}
-.форма .поле{margin-bottom:18px}
-.форма label{display:block;margin-bottom:6px}
-.форма input,.форма select,.форма textarea{width:100%;font:inherit;font-size:16px;color:var(--ink)}
-.ловушка{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.согласие{display:block!important;position:relative;padding-left:28px;font-weight:400!important;font-size:14px!important;line-height:1.45;color:var(--ink-2);margin:4px 0 18px;max-width:46em;letter-spacing:0!important;text-transform:none!important}
-.согласие input{position:absolute;left:0;top:3px;margin:0;width:16px!important;height:16px;accent-color:var(--accent)}
-.копи{font:inherit;color:inherit;background:none;border:0;border-bottom:1px dashed currentColor;padding:0;cursor:pointer}
-.копи.готово{border-bottom-style:solid}
-.калк{margin-top:26px}
-.калк label{display:block;font-weight:600;font-size:15px;margin-bottom:10px}
-.калк-ряд{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
-.калк-ряд input{flex:0 0 200px;max-width:100%;padding:12px 14px;font:inherit;color:var(--ink)}
-.калк-отв{flex:1 1 300px;display:flex;align-items:center;padding:12px 16px;font-size:15px;line-height:1.45}
-.калк-отв b{white-space:nowrap}
-.калк-низ{margin:12px 0 0;font-size:14px}
-.магнит{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}
-.магнит h3{margin:0 0 10px}
-.магнит p{margin:0;font-size:15.5px;line-height:1.55}
-.магнит form{display:flex;flex-direction:column;gap:10px}
-.магнит input[type=tel]{padding:12px 14px;font:inherit}
-.магнит .мелко{font-size:13px;line-height:1.45;font-weight:400}
-@media(max-width:760px){.магнит{grid-template-columns:1fr}}
+summary::after{content:"+";font-family:var(--f-mono);color:var(--amber);font-size:18px}
+details[open] summary::after{content:"-"}
+details p{padding-bottom:15px;color:var(--muted);font-size:14.5px}
 
-:root{--ground:#f3f0e7;--paper:#fcfbf7;--paper-2:#f2efe6;--ink:#1a2530;--ink-2:#434f5a;--ink-3:#66717b;--hair:#c9ccc4;--line:#c9ccc4;
- --accent:#1f4468;--accent-ink:#fff;--accent-soft:#e2e9f0;--red:#b0301c;--red-soft:#f8e6e0;--ok:#2d6a45;--warn:#1f4468;--muted:#434f5a;
- --f-head:"PT Sans Narrow","Arial Narrow",sans-serif;--f-body:"PT Sans",Arial,sans-serif;--f-num:"PT Mono",Consolas,monospace}
-body{background-color:var(--ground);
- background-image:linear-gradient(#e2e0d5 1px,transparent 1px),linear-gradient(90deg,#e2e0d5 1px,transparent 1px),linear-gradient(#ebe9e0 1px,transparent 1px),linear-gradient(90deg,#ebe9e0 1px,transparent 1px);
- background-size:50px 50px,50px 50px,10px 10px,10px 10px}
-.лист{position:relative;max-width:1180px;margin:30px auto;border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:6px}
-@media (max-width:720px){.лист{margin:10px 8px;outline-offset:3px;border-width:1.5px}}
-nav{background:var(--ground);border-bottom:1.5px solid var(--ink)}
-.logo{font-family:var(--f-head)!important;font-weight:700;text-transform:uppercase!important;letter-spacing:.05em!important;font-size:16px!important}
-nav li a{color:var(--ink-2);font-size:15px}
-nav li a:hover{color:var(--red)}
-.бург{border:1.5px solid var(--ink);padding:8px 12px;background:transparent;color:var(--ink);font-weight:700;font-size:15px}
-nav ul.открыто{border-top:1px solid var(--hair)}
-nav ul.открыто li a{border-bottom:1px solid var(--hair)}
-.btn{background:var(--accent);color:#fff;border:1.5px solid var(--ink);border-radius:0;padding:14px 22px;font-weight:700;font-size:16px}
-.btn:hover{background:var(--ink)}
-.btn.small{font-size:14.5px;padding:9px 14px}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn.ghost:hover{background:var(--ink);color:var(--ground)}
-.eyebrow{font-family:var(--f-num);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.eyebrow:after{content:"";flex:0 0 56px;height:1px;background:currentColor}
-section>.wrap>.eyebrow:before{content:counter(sec,decimal-leading-zero);border:1.5px solid currentColor;padding:1px 6px;letter-spacing:0}
-h1{font-weight:700;font-size:clamp(36px,5.3vw,64px);line-height:1.02;text-transform:uppercase;letter-spacing:.005em}
-h1 em{font-style:normal;color:var(--red);background:linear-gradient(var(--red),var(--red)) 0 94%/100% 3px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-h2{font-weight:700;font-size:clamp(27px,3.4vw,40px);line-height:1.08;margin-bottom:22px;max-width:24em}
-h3{font-weight:700;font-size:21px;line-height:1.15}
-.wrap{max-width:1120px;padding:0 28px}
-@media (max-width:720px){.wrap{padding:0 16px}}
-.hero{padding-block:64px 56px}
-.hero .lead{font-size:19px;color:var(--ink-2);margin:22px 0 28px;max-width:32em}
-.hero .lead strong{color:var(--ink)}
-.demo{background:var(--paper);border:1.5px solid var(--ink);position:relative}
-.demo>.eyebrow{margin:0;padding:11px 16px;border-bottom:1.5px solid var(--ink);color:var(--ink)}
-.demo>.eyebrow:after{flex:1}
-.seg{margin:16px 16px 14px;border:1.5px solid var(--ink)}
-.seg button{padding:8px 16px;font-weight:700;font-size:15px;color:var(--ink-2)}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.demo ul{border-top:1px solid var(--hair)}
-.demo li{padding:11px 16px;border-bottom:1px solid var(--hair);font-size:15.5px}
-.demo li .v{color:var(--ink-2)}
-.demo li.gone{background:var(--red-soft)}
-.demo li.gone .v{color:var(--red);font-weight:700;border:1.5px solid var(--red);border-radius:50%;padding:0 10px;transform:rotate(-3deg)}
-.demo .note{padding:12px 16px 16px;font-size:14px;color:var(--ink-3);font-style:italic}
-.facts{border-top:1.5px solid var(--ink);gap:0}
-.fact{padding:26px 24px 30px;border-right:1px solid var(--hair)}
-.fact:last-child{border-right:0}
-.fact:first-child{padding-left:0}
-.fact b{font-family:var(--f-head);font-weight:700;font-size:clamp(36px,4.6vw,54px);line-height:1}
-.fact b:before{content:"";display:block;height:9px;border-left:1.5px solid var(--ink-3);border-right:1.5px solid var(--ink-3);background:linear-gradient(var(--ink-3),var(--ink-3)) center/100% 1px no-repeat;margin-bottom:12px}
-.fact:first-child b{color:var(--red)}
-.fact span{margin-top:10px;font-size:14.5px;color:var(--ink-2);line-height:1.45}
-@media (max-width:720px){.fact{border-right:0;border-bottom:1px solid var(--hair);padding:22px 0}.fact:last-child{border-bottom:0}}
-section{padding:72px 0;border-top:1.5px solid var(--ink)}
-@media (max-width:860px){section{padding:52px 0}}
-.tihaya{background:rgba(26,37,48,.035)}
-.grid3,.grid2{gap:0;border:1.5px solid var(--ink);background:var(--paper)}
-.card{background:var(--paper);padding:24px;border-right:1px solid var(--hair)}
-.grid3>.card:last-child,.grid2>.card:last-child{border-right:0}
-@media (max-width:860px){.grid3>.card,.grid2>.card{border-right:0;border-bottom:1px solid var(--hair)}.grid3>.card:last-child,.grid2>.card:last-child{border-bottom:0}}
-.card h3{margin-bottom:10px}
-.card p{color:var(--ink-2);font-size:15.5px}
-.card p+p{margin-top:10px}
-.tabs{gap:0}
-.tab{border:1.5px solid var(--ink);border-bottom:0;margin-right:-1.5px;padding:10px 16px;background:var(--ground);font-weight:700;font-size:15px;color:var(--ink-2);position:relative}
-.tab[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1.5px 0 var(--paper);z-index:1}
-.panel{background:var(--paper);border:1.5px solid var(--ink)}
-.panel .cap{padding:14px 18px;font-size:14px;color:var(--ink-2);border-bottom:1px solid var(--hair);font-style:italic}
-table{font-size:14.5px}
-th{font-family:var(--f-head);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--paper-2);border-bottom:1.5px solid var(--ink);border-right:1px solid var(--hair)}
-td{border-bottom:1px solid var(--hair);border-right:1px solid var(--hair)}
-th:last-child,td:last-child{border-right:0}
-.pill{font-family:var(--f-head);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--red);border:1.5px solid var(--red);padding:2px 7px;transform:rotate(-1.5deg)}
-.pill.warn{color:var(--accent);border-style:dashed;transform:none}
-.legend{padding:12px 18px;font-size:13.5px;color:var(--ink-3);border-top:1px solid var(--hair);font-style:italic}
-.показать{color:var(--red);margin:14px 18px}
-#price>.wrap>.tbl{border:1.5px solid var(--ink);background:var(--paper)}
-#price>.wrap>.tbl td.num{font-size:16px}
-#price>.wrap>.legend{border:1.5px solid var(--ink);background:var(--paper);font-style:normal;color:var(--ink-2);margin-bottom:4px}
-.расчёт{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-content:space-between;border:1.5px solid var(--ink);background:var(--paper);padding:22px 26px;margin:0 0 28px}
-.расчёт p{font-size:19px;line-height:1.5;max-width:34em;margin:0}
-.расчёт b{color:var(--red);white-space:nowrap}
-@media (max-width:720px){.расчёт{padding:18px}.расчёт p{font-size:17px}.расчёт .btn{width:100%;justify-content:center}}
-#price>.wrap>p.muted,#report>.wrap>p.muted{margin-top:14px}
-.steps{gap:0;border:1.5px solid var(--ink);background:var(--paper)}
-.step{padding:22px;border-right:1px solid var(--hair)}
-.step:last-child{border-right:0}
-@media (max-width:860px){.step{border-right:0;border-bottom:1px solid var(--hair)}.step:nth-child(odd){border-right:1px solid var(--hair)}}
-@media (max-width:520px){.step:nth-child(odd){border-right:0}.step:last-child{border-bottom:0}}
-.step:before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border:1.5px solid var(--ink);border-radius:50%;font:16px var(--f-num);margin-bottom:14px}
-.step:after{content:"";position:absolute;left:62px;top:42px;width:44px;height:1.5px;background:var(--ink)}
-.step h3{margin-bottom:8px}
-.step p{color:var(--ink-2);font-size:15px}
-details{border-top:1px solid var(--hair)}
-details:last-child{border-bottom:1px solid var(--hair)}
-summary{padding:18px 0;font-weight:700;font-size:17.5px}
-summary:after{font-family:var(--f-num);color:var(--red);font-size:20px}
-details p{padding:0 0 18px;color:var(--ink-2)}
-.форма{background:var(--paper);border:1.5px solid var(--ink);padding:28px}
-.форма label{font-family:var(--f-head);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}
-.форма input{background:#fff;border:1px solid var(--ink-3);border-radius:0;padding:12px 14px}
-.форма input:focus{outline:2px solid var(--accent);outline-offset:1px}
-.форма .подпись{font-size:13.5px;color:var(--ink-3);margin-top:14px}
-.форма .обяз,.согласие a{color:var(--red)}
-.калк{border:1.5px solid var(--ink);background:var(--paper);padding:18px 20px}
-.калк-ряд input{border:1px solid var(--ink-3);border-radius:0;background:#fff}
-.калк-отв{background:var(--paper-2);color:var(--ink-2)}
-.калк-отв.есть{background:var(--accent-soft);color:var(--ink)}
-.калк-отв b{color:var(--accent)}
-.калк-низ{color:var(--ink-3)}
-.связь+p.muted{font-size:15px}
-.магнит{border:1.5px solid var(--ink);background:var(--paper);padding:28px}
-.магнит h3{font-size:24px}
-.магнит p,.магнит .мелко{color:var(--ink-2)}
-.магнит .мелко a{color:var(--red)}
-.магнит input[type=tel]{border:1px solid var(--ink-3);border-radius:0;background:#fff}
-.магнит .btn{justify-content:center}
-@media(max-width:760px){.магнит{padding:20px}}
-.final{border-top:1.5px solid var(--ink);padding:64px 0 28px}
-.final .card{border:1.5px solid var(--ink);padding:32px}
-.final h2{margin-bottom:12px}
-footer{display:grid;grid-template-columns:1.5fr 1fr;gap:0;border:1.5px solid var(--ink);margin-top:40px;font-size:13.5px;color:var(--ink-2);background:var(--paper)}
-footer>div{padding:14px 18px}
-footer>div+div{border-left:1.5px solid var(--ink)}
-footer a,footer .копи{color:var(--ink)}
-@media (max-width:720px){footer{grid-template-columns:1fr}footer>div+div{border-left:0;border-top:1.5px solid var(--ink)}}
-.sticky{background:var(--ground);border-top:1.5px solid var(--ink)}
-@media (max-width:720px){.hero .eyebrow:after,.demo>.eyebrow:after{display:none}}
+footer{padding:26px 0;font-size:13.5px;color:var(--dim)}
+.foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
 
-@media (max-width:720px){nav .wrap{height:auto!important}nav .wrap .logo{font-size:13px!important;gap:8px}nav .wrap .btn.small{font-size:14px;padding:9px 11px!important;gap:6px}nav .wrap .btn.small svg{width:16px;height:16px}nav .wrap .бург{padding:8px 11px!important}}
-
-
-/* блок бота */
-.бот{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;border:1.5px solid var(--ink);background:var(--paper);padding:26px 28px;margin:8px 0 44px}
-.бот h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:10px}
-.бот p{color:var(--ink-2);max-width:46em}
-.бот .мелко{font-size:14px;color:var(--ink-3);margin-top:10px;font-style:italic}
-.бот .btn{white-space:nowrap}
-@media (max-width:760px){.бот{grid-template-columns:1fr;padding:20px;gap:18px}.бот .btn{white-space:normal;justify-content:center}}
-/* ============ ДВИЖЕНИЕ ============ */
-:root{--плавно:cubic-bezier(.22,1,.36,1);--перо:cubic-bezier(.65,0,.35,1)}
-@property --p{syntax:'<angle>';inherits:false;initial-value:360deg}
-.btn,.tab,.seg button,nav li a{transition:background-color .25s ease,color .25s ease,box-shadow .25s ease,transform .25s var(--плавно)}
-.btn:hover{transform:translateY(-1px)}
-.btn:active{transform:translateY(0)}
-.card,.step{transition:background-color .35s ease,box-shadow .35s var(--плавно)}
-.card:hover,.step:hover{background-color:#fff;box-shadow:inset 3px 0 0 var(--red)}
-tbody tr{transition:background-color .25s ease}
-tbody tr:hover{background-color:rgba(31,68,104,.05)}
-details summary{transition:color .2s ease}
-details summary:hover{color:var(--accent)}
-/* красная обводка находки: рисуется по кругу, как карандашом */
-.demo li.gone .v{border:0!important;border-radius:0!important;transform:none!important;position:relative;padding:0 4px!important}
-.demo li .v:after{content:"";position:absolute;left:-12px;right:-12px;top:-8px;bottom:-8px;pointer-events:none;opacity:0;
- background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 44' preserveAspectRatio='none'%3E%3Cpath d='M14 30C4 20 22 6 60 5c34-1 56 7 55 18-1 12-30 18-62 17C24 39 6 32 8 22 10 13 30 8 44 7' fill='none' stroke='%23b0301c' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-.demo li.gone .v:after{opacity:1}
-.дв .demo li.gone .v:after{-webkit-mask:conic-gradient(from 200deg,#000 var(--p),transparent 0);mask:conic-gradient(from 200deg,#000 var(--p),transparent 0);animation:обвод .75s var(--перо) both;animation-delay:calc(var(--i,0) * 110ms)}
-@keyframes обвод{from{--p:0deg}to{--p:360deg}}
-/* красное подчёркивание в заголовке прочерчивается */
-.дв h1 em{animation:подчерк 1.1s var(--перо) .55s both}
-@keyframes подчерк{from{background-size:0% 3px}to{background-size:100% 3px}}
-/* рамка листа прочерчивается при загрузке */
-.рамка{display:none}
-.дв .рамка{display:block;position:absolute;pointer-events:none;z-index:25}
-.рамка svg{position:absolute;left:0;top:0;overflow:visible}
-.дв.ждём *,.дв.ждём *:before,.дв.ждём *:after{animation-play-state:paused!important}
-.рамка path{fill:none;stroke:var(--ink);stroke-dasharray:1;stroke-dashoffset:1;animation:черта 1.35s var(--перо) forwards}
-.рамка path.нар{animation-delay:.18s}
-@keyframes черта{to{stroke-dashoffset:0}}
-.дв .лист{border-color:transparent;outline-color:transparent;animation:рамкаЕсть .01s linear 1.5s forwards}
-@keyframes рамкаЕсть{to{border-color:var(--ink);outline-color:var(--ink)}}
-.дв .рамка{animation:прочь .3s ease 1.5s forwards}
-@keyframes прочь{to{opacity:0;visibility:hidden}}
-/* миллиметровка проявляется волной из левого верхнего угла */
-.сетка{display:none}
-.дв:not(.сеткаОК) body{background-image:none}
-.дв.сеткаОК .сетка{display:none!important}
-.дв .сетка{display:block;position:absolute;left:0;top:0;width:100%;height:130vh;z-index:-1;pointer-events:none;
- background-image:linear-gradient(#e2e0d5 1px,transparent 1px),linear-gradient(90deg,#e2e0d5 1px,transparent 1px),linear-gradient(#ebe9e0 1px,transparent 1px),linear-gradient(90deg,#ebe9e0 1px,transparent 1px);
- background-size:50px 50px,50px 50px,10px 10px,10px 10px;
- -webkit-mask:linear-gradient(120deg,#000 40%,transparent 60%) 100% 0/300% 100% no-repeat;mask:linear-gradient(120deg,#000 40%,transparent 60%) 100% 0/300% 100% no-repeat;
- animation:сетка 1.8s var(--плавно) .1s forwards}
-@keyframes сетка{to{-webkit-mask-position:0 0;mask-position:0 0}}
-body{position:relative}
-/* первый экран собирается по очереди */
-.дв .hero>div:first-child>*,.дв .demo{animation:вход .9s var(--плавно) both}
-.дв .hero>div:first-child>:nth-child(1){animation-delay:.25s}
-.дв .hero>div:first-child>:nth-child(2){animation-delay:.35s}
-.дв .hero>div:first-child>:nth-child(3){animation-delay:.5s}
-.дв .hero>div:first-child>:nth-child(4){animation-delay:.62s}
-.дв .hero>div:first-child>:nth-child(5){animation-delay:.72s}
-.дв .demo{animation-delay:.6s}
-@keyframes вход{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-/* блоки появляются при прокрутке, по очереди */
-.дв .появ{opacity:0;transform:translateY(22px);transition:opacity .8s var(--плавно),transform .8s var(--плавно);transition-delay:calc(var(--i,0) * 90ms)}
-.дв .появ.видно{opacity:1;transform:none}
-/* строки таблицы и штампы-пометки */
-.дв .panel tbody tr{opacity:0;transform:translateX(-8px);transition:opacity .6s var(--плавно),transform .6s var(--плавно),background-color .25s ease;transition-delay:calc(var(--i,0) * 80ms + .15s)}
-.дв .panel.видно tbody tr,.дв .panel tbody tr.показ{opacity:1;transform:none}
-.дв .panel tr.ещё{transition-delay:calc(var(--j,0) * 80ms)}
-.дв .pill{opacity:0}
-.дв .видно .pill{animation:печать .45s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i,0) * 80ms + .45s)}
-.дв .ещё .pill{animation-delay:calc(var(--j,0) * 80ms + .25s)}
-@keyframes печать{0%{opacity:0;transform:scale(1.6) rotate(-6deg);filter:blur(1.5px)}60%{opacity:1;filter:none}100%{opacity:1;transform:scale(1) rotate(var(--rot,-1.5deg))}}
-.pill.warn{--rot:0deg}
-/* выноски шагов: кружок и черта */
-.дв .step.появ:before{transform:scale(.4);opacity:0;transition:transform .6s cubic-bezier(.2,1.4,.4,1),opacity .4s ease;transition-delay:calc(var(--i,0) * 90ms + .2s)}
-.дв .step.появ:after{transform:scaleX(0);transform-origin:left;transition:transform .6s var(--перо);transition-delay:calc(var(--i,0) * 90ms + .45s)}
-.дв .step.появ.видно:before{transform:none;opacity:1}
-.дв .step.появ.видно:after{transform:none}
-/* размерные линии над цифрами вытягиваются */
-.дв .fact b:before{transform:scaleX(0);transition:transform 1s var(--перо);transition-delay:calc(var(--i,0) * 120ms + .1s)}
-.дв .fact.видно b:before{transform:none}
-.fact b{font-variant-numeric:tabular-nums}
-/* штамп внизу пропечатывается */
-.дв footer.появ{opacity:0;transform:scale(1.05);filter:blur(2px);transition:opacity .35s ease,transform .5s cubic-bezier(.2,1.4,.4,1),filter .5s ease}
-.дв footer.появ.видно{opacity:1;transform:none;filter:none}
-/* телефон: короче и спокойнее */
-@media (max-width:720px){
- .дв .появ{transform:translateY(12px);transition-duration:.55s;transition-delay:calc(min(var(--i,0),2) * 70ms)}
- .дв .panel tbody tr{transform:none;transition-delay:.1s}
- .дв .сетка{animation-duration:1.2s}
- .дв .рамка path{animation-duration:1s}
+.m-sticky{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;
+  background:var(--panel);border-top:1px solid var(--line);padding:10px 14px;
+  display:none;gap:8px;
 }
-@media (prefers-reduced-motion: reduce){
- *,*:before,*:after{animation:none!important;transition:none!important}
+@media(max-width:768px){.m-sticky{display:flex}.m-sticky .btn{flex:1;padding:11px 10px;font-size:14px}}
+
+.owner-note{
+  max-width:1120px;margin:20px auto 36px;padding:16px 22px;
+  background:#131b26;border:2px dashed var(--amber);border-radius:8px;
+  font-size:14.5px;line-height:1.5;color:var(--ink);
 }
+@media (max-width:600px){.top .btn-ghost{display:none}.top .brand{font-size:12px;line-height:1.3}}
 </style>
-<script>
-(function(){var d=document.documentElement;
- if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
- d.classList.add('дв','ждём');
- var пошли=function(){d.classList.remove('ждём')};
- document.addEventListener('DOMContentLoaded',function(){ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(пошли); });
- setTimeout(пошли,1200);
- setTimeout(function(){if(!window.__двОК)d.classList.remove('дв')},2500);})();
-</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114950826,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114950826" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<script>(function(){var ID=114950826;function g(n){try{ym(ID,'reachGoal',n)}catch(e){}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
+if(h.indexOf('wa.me/')>-1)g('whatsapp');else if(h.indexOf('t.me/smeta_lupa_bot')>-1)g('bot');else if(h.indexOf('akt-obrazec.pdf')>-1)g('akt_obrazec');else if(h.indexOf('chek-list.pdf')>-1)g('cheklist');},true);
+document.addEventListener('submit',function(e){var f=e.target;if(!f.action||f.action.indexOf('/zayavka')<0||f.dataset.sent)return;
+var s=f.querySelector('[name=_subject]');var n=(s&&/ЧЕК-ЛИСТ/i.test(s.value))?'cheklist':'zayavka';
+e.preventDefault();f.dataset.sent='1';var done=false;function go(){if(!done){done=true;f.submit();}}
+try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</script>
 <!-- /Yandex.Metrika counter -->
 </head>
 <body>
-<div class="сетка" aria-hidden="true"></div>
-<div class="лист">
-<div class="рамка" aria-hidden="true"></div>
-<nav><div class="wrap">
-  <a class="logo" href="#top" style="font-size:15px;letter-spacing:0;text-transform:none">Сверка сметы с проектом по госконтрактам</a>
-  <button type="button" class="бург" aria-expanded="false" aria-controls="menu">&#9776; Меню</button><ul id="menu"><li><a href="#pain">Знакомые ситуации</a></li><li><a href="#report">Отчёт</a></li><li><a href="#price">Стоимость</a></li><li><a href="#how">Как проходит</a></li><li><a href="#faq">Вопросы</a></li><li><a href="#zayavka">Заявка</a></li></ul>
-  <a class="btn small" href="tel:+79931500747"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.2 2.2z" fill="currentColor"/></svg>Позвонить</a>
-</div></nav>
 
-<header id="top" class="wrap hero">
-  <div>
-    <div class="eyebrow">Сверка сметы с проектом · госзакупки, 44-ФЗ и 223-ФЗ</div>
-    <h1>Проверка сметы подрядчика: <em>всё ли из проекта вошло в цену</em></h1>
-    <p class="lead"><strong>Вы строите по проекту, а платят вам по смете. Чего нет в смете, то вы делаете за свой счёт.</strong> Сверяем каждую позицию сметы с чертежами и находим то, что вам придётся делать бесплатно, — до того, как вы это подписали.</p>
-    <div class="кнопки"><a class="btn" href="#zayavka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8h6M9 12h6M9 16h4" fill="none" stroke="currentColor" stroke-width="2"/></svg>Проверить смету за 5 000 ₽</a> <a class="btn ghost" href="https://t.me/smeta_lupa_bot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l5 2 2 6 3-4 5 4 3-15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Telegram-бот</a></div>
-    <p class="muted" style="margin-top:14px;font-size:15px;max-width:34em">Пришлите номер закупки — документацию заберём из ЕИС сами. Ответим в течение рабочего дня: что можно проверить, сколько стоит и сколько займёт.</p>
-  </div>
-  <div class="demo" aria-label="Пример: один и тот же объект в проекте и в смете">
-    <div class="eyebrow">Водоснабжение села, закупка 2026</div>
-    <div class="seg" role="group" aria-label="Переключить документ">
-      <button type="button" data-view="pd" aria-pressed="true">В проекте</button>
-      <button type="button" data-view="sm" aria-pressed="false">В смете</button>
-    </div>
-    <ul id="demoList">
-      <li data-pd="2 шт по 410 м" data-sm="1 шт, 410 м" data-gone="1"><span>Артезианские скважины</span><span class="v">2 шт по 410 м</span></li>
-      <li data-pd="2 шт" data-sm="1 шт" data-gone="1"><span>Резервуар запаса 500 м³</span><span class="v">2 шт</span></li>
-      <li data-pd="2,9 %" data-sm="нет" data-gone="1"><span>Временные здания и сооружения</span><span class="v">2,9 %</span></li>
-      <li data-pd="0,5 % × 1,1" data-sm="нет" data-gone="1"><span>Работы зимой (две зимы по графику)</span><span class="v">0,5 % × 1,1</span></li>
-      <li data-pd="2 шт" data-sm="2 шт"><span>Камера артскважины</span><span class="v">2 шт</span></li>
-      <li data-pd="1 компл." data-sm="1 компл."><span>Станция водоподготовки 60 м³/ч</span><span class="v">1 компл.</span></li>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top"><span class="dot"></span>СВЕРКА СМЕТЫ С ПРОЕКТОМ · 44-ФЗ / 223-ФЗ</a>
+    <ul class="nav">
+      <li><a href="#xray">Рентген лота</a></li>
+      <li><a href="#kogda">До торгов и на стройке</a></li>
+      <li><a href="#cena">Стоимость</a></li>
+      <li><a href="#faq">Конфиденциальность</a></li>
     </ul>
-    <p class="note" id="demoNote">Переключите на «В смете» — увидите, что из проекта не дошло до цены контракта.</p>
+    <div style="display:flex;gap:8px">
+      <a class="btn btn-sm btn-ghost" href="https://t.me/smeta_lupa_bot" rel="noopener">Telegram-бот</a>
+      <a class="btn btn-sm" href="#radarForm">Проверить лот</a>
+    </div>
   </div>
 </header>
 
-<div class="wrap"><div class="facts">
-      <div class="fact"><b>15,6 млн ₽</b><span>доказано построчно на одном объекте: вторая скважина и второй резервуар есть в проекте, а в смете контракта их нет</span></div>
-      <div class="fact"><b>7,8 %</b><span>столько это от начальной цены того же контракта</span></div>
-      <div class="fact"><b>1 день</b><span>экспресс-проверка по номеру закупки, 5 000 ₽</span></div></div></div>
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-center">
+      <div class="pill-top">ЗАЩИТА МАРЖИ ПОДРЯДЧИКА · ВХОД ПО 19 ЦИФРАМ ЕИС</div>
+      <h1>Проверьте смету госконтракта до того, как <span>подпишете чужие пропуски</span></h1>
+      <p class="hero-lead">Вставьте номер закупки — документацию из ЕИС мы скачаем сами. Бесплатно посмотрим комплект и назовём цену проверки, а проверка покажет, какие работы из проекта не вошли в смету контракта и сколько их пришлось бы строить за свой счёт.</p>
+
+      <form class="radar-bar" id="radarForm" action="https://176-113-80-175.sslip.io/zayavka" method="POST">
+        <input type="hidden" name="_subject" value="ЗАЯВКА С САЙТА — проверка сметы">
+        <input type="hidden" name="_next" value="https://sverka-smet.ru/spasibo.html">
+        <div class="ловушка" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Не заполняйте это поле<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <div class="radar-grid">
+          <input type="text" name="Закупка" required placeholder="Вставьте 19 цифр закупки ЕИС (44-ФЗ), 11 цифр (223-ФЗ) или ссылку">
+          <input type="text" name="Контакт" required placeholder="Телефон (WhatsApp / Telegram) или эл. почта">
+          <button class="btn" type="submit">Проверить комплект →</button>
+        </div>
+        <div class="radar-sub">
+          <label><input type="checkbox" name="Согласие" value="да" required> Согласие с <a href="politika.html" target="_blank">политикой обработки данных</a></label>
+          <span>Первичный осмотр комплектности — 0 ₽ · экспресс-проверка сметы — от 5 000 ₽ (до 1 раб. дня)</span>
+        </div>
+        
+      </form>
+
+      <div class="xray" id="xray">
+        <div class="xray-head">
+          <b>Рентген реальной закупки 2026 года · Водоснабжение (начальная цена 201,3 млн ₽, 456 строк сметы)</b>
+          <a class="btn btn-sm btn-ghost" href="akt-obrazec.pdf" target="_blank" rel="noopener">Открыть весь акт (PDF, 17 стр.)</a>
+        </div>
+        <div class="xray-bars">
+          <div class="xcard red">
+            <small>Прямой риск подрядчика</small>
+            <span class="val">15,61 млн ₽</span>
+            <p>В проекте 2 скважины по 410 м и 2 резервуара по 500 м³. В смете контракта учтены бурение одной и один резервуар (7,8 % цены контракта).</p>
+          </div>
+          <div class="xcard amb">
+            <small>Риск на приёмке (только для вас)</small>
+            <span class="val">≈ 724 тыс. ₽</span>
+            <p>Раздел 39 «Геофизика» есть в смете, а локальной сметы в проекте нет. К письму заказчику не прикладываем, чтобы сумму не срезали вслепую.</p>
+          </div>
+          <div class="xcard amb">
+            <small>Белое пятно документации</small>
+            <span class="val">91,3 млн ₽</span>
+            <p>Станция водоподготовки (55,3 % всей сметы) выложена в ЕИС без тома конъюнктурного анализа цен — готовое основание для запроса разъяснений.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="kogda">
+    <div class="wrap">
+      <div class="eyebrow">Два рабочих рубежа</div>
+      <h2>Когда проверка спасает больше всего денег</h2>
+      <div class="windows">
+        <div class="win">
+          <h3>1. До подачи заявки на аукцион или конкурс</h3>
+          <p>Пока идут торги, у вас есть законный инструмент — запрос разъяснений положений извещения (ст. 42 44-ФЗ) и точный расчёт предела падения по цене.</p>
+          <ul>
+            <li>Видите реальную точку нуля с учётом понижающего коэффициента заказчика.</li>
+            <li>Знаете, где в смете заложены пустые разделы и оборудование без монтажа.</li>
+            <li>Принимаете решение «идём / пропускаем» на цифрах, без гадания.</li>
+          </ul>
+        </div>
+        <div class="win">
+          <h3>2. После подписания контракта и в ходе работ</h3>
+          <p>Объём работ определяет проект, а цену — смета (п. 1 ст. 743 ГК РФ). Обнаружив неучтённые в смете работы из чертежей, подрядчик обязан письменно предупредить заказчика до начала этих работ (ст. 716 ГК РФ).</p>
+          <ul>
+            <li>Готовая таблица «лист проекта — строка сметы — расценка» для приложения к письму.</li>
+            <li>Проверка актов КС-2 и документов о приёмке в ЕИС против сметы контракта.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
 
-<div class="wrap"><aside class="бот" aria-label="Паспорт лота в Telegram">
-  <div>
-    <div class="eyebrow">Бесплатно · Telegram</div>
-    <h3>Бесплатный паспорт лота в Telegram</h3>
-    <p>Пришлите боту номер закупки из ЕИС — 19 цифр по 44-ФЗ или 11 по 223-ФЗ — или ссылку. Он сам заберёт документацию и ответит в чат: какие допуски нужны для заявки, есть ли аванс и когда платят, сколько своих денег понадобится до первой оплаты, какие сроки, пени и штрафы стоят в проекте контракта.</p>
-    <p class="мелко">Всё берётся из документов закупки. Чего там нет, бот так и напишет. Сметы с проектом он не сверяет — это отдельная платная работа, о ней ниже.</p>
-  </div>
-  <a class="btn" href="https://t.me/smeta_lupa_bot" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l5 2 2 6 3-4 5 4 3-15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Открыть бота «Смета под лупой»</a>
-</aside></div>
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Стресс-тест контракта</div>
+      <h2>Проверьте запас прочности вашей заявки</h2>
+      <div class="calc-wrap">
+        <div>
+          <div class="sl">
+            <label>Начальная цена контракта <span id="d3P">120 млн ₽</span></label>
+            <input id="i3P" type="range" min="10" max="300" step="10" value="120">
+          </div>
+          <div class="sl">
+            <label>Ваше снижение на торгах <span id="d3D">7 %</span></label>
+            <input id="i3D" type="range" min="0" max="20" step="1" value="7">
+          </div>
+          <div class="sl">
+            <label>Неучтённые в смете работы из проекта <span id="d3G">7 %</span></label>
+            <input id="i3G" type="range" min="2" max="15" step="1" value="7">
+          </div>
+          <div class="sl">
+            <label>Ваша плановая маржа <span id="d3M">12 %</span></label>
+            <input id="i3M" type="range" min="3" max="30" step="1" value="12">
+          </div>
+          <p style="font-size:13px;color:var(--dim)">Также можете бесплатно забрать 2-страничную памятку <a href="chek-list.pdf" target="_blank">«7 мест в смете для самостоятельной проверки» (PDF)</a>.</p>
+        </div>
+        <div class="meter-box">
+          <div style="font-size:13px;color:var(--muted)">Объём работ из проекта без оплаты в смете:</div>
+          <div class="num-big" id="d3Out">8,40 млн ₽</div>
+          <p id="d3Txt" style="font-size:14px;color:var(--muted);margin-bottom:14px"></p>
+          <a class="btn" href="#radarForm" style="width:100%">Прислать 19 цифр своего лота</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section id="pain"><div class="wrap">
-  <div class="eyebrow">Знакомые ситуации</div>
-  <h2>Где это всплывает обычно — на стройке, когда спорить уже поздно</h2>
-  <div class="grid3">
-    <div class="card"><h3>«По проекту надо ещё вот это»</h3><p>Прораб открывает лист — и там работа, которой в смете нет. Делаете, потому что иначе объект не примут. Денег за эту работу не приходит ни от кого.</p></div>
-    <div class="card"><h3>Заказчик снимает объёмы при приёмке</h3><p>«В смете меньше». А в проекте — столько, сколько вы сделали. Спор идёт «в целом», а не по позициям, и выигрывает в нём тот, у кого на руках документ.</p></div>
-    <div class="card"><h3>Работа есть, материала нет</h3><p>Устройство покрытия посчитано, сам материал — нет. Сумма позиции выглядит нормально, и при беглом чтении сметы такое не видно.</p></div>
-  </div>
-</div></section>
+  <section id="cena">
+    <div class="wrap">
+      <div class="eyebrow">Стоимость и сроки</div>
+      <h2>Сначала смотрим комплект — потом выставляем счёт</h2>
+      <p class="sub">Наличие сметы и состав проекта проверяем до выставления счёта. Все цены называются заранее и фиксируются в счёте.</p>
+      <div class="steps-3">
+        <div class="scard">
+          <div>
+            <div class="eyebrow">Бесплатно</div>
+            <h3>Паспорт лота и осмотр комплекта</h3>
+            <div class="sprice">0 ₽</div>
+            <div class="sterm">Бот — сразу · осмотр комплекта — до 2 рабочих дней</div>
+            <ul>
+              <li>В Telegram-боте <code>@smeta_lupa_bot</code>: аванс, обеспечение, допуски, пени и сроки по номеру закупки.</li>
+              <li>По заявке: проверяем полноту файлов в ЕИС и даём расчёт стоимости сверки.</li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost" href="https://t.me/smeta_lupa_bot" rel="noopener">Запустить бота</a>
+        </div>
 
-<section id="report" class="tihaya"><div class="wrap">
-  <div class="eyebrow">Результат проверки сметы</div>
-  <h2>Таблица, с которой можно идти к заказчику</h2>
-  <p class="muted" style="max-width:40em;margin-bottom:24px">Ниже — отчёт по смете с госзакупок; село, заказчик и номер закупки не раскрываются. Каждая строка ведёт к листу проекта и позиции сметы.</p>
+        <div class="scard hot">
+          <div>
+            <div class="eyebrow">Без чертежей · за 1 шаг</div>
+            <h3>Экспресс-проверка сметы</h3>
+            <div class="sprice">от 5 000 ₽</div>
+            <div class="sterm">Срок — до 1 рабочего дня после оплаты</div>
+            <ul>
+              <li>Проверка сметы внутри себя по номеру закупки из ЕИС.</li>
+              <li>Арифметика, пустые разделы, расхождение шапки раздела с позициями, работы без материалов, сбои единиц и скачки цен.</li>
+              <li>Засчитывается в полную сверку с проектом в течение 30 дней.</li>
+            </ul>
+          </div>
+          <a class="btn" href="#radarForm">Заказать от 5 000 ₽</a>
+        </div>
 
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" aria-selected="true" data-tab="t1">Расхождения · 6</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="t2">Не проверено · 6</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="t3">Где смета больше проекта · 2</button>
-  </div>
-  <div class="panel" id="t1" data-active>
-    <div class="cap">Смета контракта на водоснабжение села: 456 позиций, начальная цена 201,3 млн ₽. Суммы — в ценах сметы, с НДС 22 %. Сначала — три строки, остальные три по кнопке ниже.</div>
-    <div class="tbl"><table>
-      <thead><tr><th>Позиция</th><th>В проекте</th><th>В смете</th><th>Расхождение</th><th>Объём</th><th>Сумма с НДС</th></tr></thead>
-      <tbody>
-        <tr><td>Вторая артезианская скважина</td><td>Две скважины по 410 м; сводный сметный расчёт тоже считает две</td><td>Бурение посчитано на одну, 410 м (поз. 243–260), а подготовка площадки и камера — на две</td><td><span class="pill">в проекте есть, в смете нет</span></td><td class="num">410 м из 820</td><td class="num">≈ 13,27 млн ₽</td></tr>
-        <tr><td>Второй резервуар запаса 500 м³</td><td>Два резервуара; сводный расчёт заказчика считает смету резервуара дважды</td><td>Один резервуар (разделы 28–32)</td><td><span class="pill">в проекте есть, в смете нет</span></td><td class="num">1 из 2</td><td class="num">≈ 2,34 млн ₽</td></tr>
-        <tr><td>Временные здания и сооружения</td><td>Сводный расчёт, глава 8: 2,9 %</td><td>Ни раздела, ни позиции</td><td><span class="pill">в цену не включено</span></td><td class="num">—</td><td class="num">не посчитано: позиции в смете нет</td></tr>
-        <tr class="ещё"><td>Работы зимой</td><td>Сводный расчёт, глава 9: 0,5 % × 1,1; по графику работы идут две зимы</td><td>Ни раздела, ни позиции</td><td><span class="pill">в цену не включено</span></td><td class="num">—</td><td class="num">не посчитано: процента в смете нет</td></tr>
-        <tr class="ещё"><td>Смета наружного водопровода</td><td>В проекте локальная смета на 118 позиций</td><td>Ведомость объёмов ссылается на 121 позицию, с позиции 90 нумерация сдвинута</td><td><span class="pill warn">требует проверки</span></td><td class="num">—</td><td class="num">не считали: неясно, какая редакция действует</td></tr>
-        <tr class="ещё"><td>Трубы одного названия по разной цене</td><td>—</td><td>«Трубы напорные ПЭ100»: 245 ₽/м в одной позиции и 6 008 ₽/м в другой; ещё одна пара — в 7,8 раза</td><td><span class="pill warn">требует проверки</span></td><td class="num">2 пары из 456 позиций</td><td class="num">не считали: вероятно, разный диаметр</td></tr>
-      </tbody>
-    </table></div>
-    <button type="button" class="показать" data-показать>Показать все 6 строк</button>
-    <div class="legend">Две верхние строки доказаны самой сметой и расчётом заказчика, поэтому суммы по ним стоят в отчёте. «Не посчитано» значит, что в смете нет позиции, от которой можно считать. Строки «требует проверки» идут в отчёте с этой пометкой.</div>
-  </div>
-  <div class="panel" id="t2">
-    <div class="cap">Что не сверено с проектом и почему. Это 313 позиций из 456, и в отчёте это сказано прямо.</div>
-    <div class="tbl"><table>
-      <thead><tr><th>Что</th><th>Позиций</th><th>Почему не сверено</th></tr></thead>
-      <tbody>
-        <tr><td>Наружный водопровод</td><td class="num">194</td><td>С чертежами сетей по позициям не сверяли; к тому же неясно, какая редакция сметы действует.</td></tr>
-        <tr><td>Электроснабжение</td><td class="num">36</td><td>Разделы проекта по электроснабжению по позициям не разбирались.</td></tr>
-        <tr><td>Строительная часть станции водоподготовки</td><td class="num">21</td><td>С разделом проекта по позициям не сверялась.</td></tr>
-        <tr><td>Благоустройство, ограждение, планировка</td><td class="num">61</td><td>С разделом проекта не сверялись; у одного раздела сметы нет даже названия.</td></tr>
-        <tr><td>Резерв на непредвиденные затраты</td><td class="num">1</td><td>3,2 % в смете против 3 % в сводном расчёте — не разбирали.</td></tr>
-        <tr><td>Цена станции водоподготовки</td><td class="num">—</td><td>91,3 млн ₽, 55 % всей сметы, а обоснования цены в закупке нет. Проверить нечем.</td></tr>
-      </tbody>
-    </table></div>
-    <div class="legend">Все 456 позиций прошли проверку арифметики, единиц измерения, повторов и цен; с проектом построчно сверены 143.</div>
-  </div>
-  <div class="panel" id="t3">
-    <div class="cap">Где смета платит больше, чем требует проект. Эти деньги не закладывайте в прибыль — при проверке их могут снять. Этот лист получаете только вы: к акту для заказчика он не прикладывается.</div>
-    <div class="tbl"><table>
-      <thead><tr><th>Позиция</th><th>В проекте</th><th>В смете</th><th>Оценка</th></tr></thead>
-      <tbody>
-        <tr><td>Геофизические работы (раздел 39)</td><td>Локальной сметы, на которую ссылается раздел, в проекте нет</td><td>Есть, поз. 455</td><td class="num">≈ 724 тыс. ₽ — к приёмке только выполненное</td></tr>
-        <tr><td>Резерв на непредвиденные затраты</td><td>3 % по сводному расчёту</td><td>3,2 %</td><td class="num">не оценивалось — нужны ваши фактические затраты</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-  <p style="margin-top:28px"><a class="btn small ghost" href="akt-obrazec.pdf" target="_blank" rel="noopener">Посмотреть отчёт целиком (PDF, 17 страниц)</a></p>
-  <p class="muted" style="max-width:44em;font-size:15px">Настоящий отчёт по закупке 2026 года, обезличенный: село, заказчик, проектировщик, номер закупки и реквизиты контракта убраны, шифр проекта заменён на условный. Числа, листы проекта и позиции сметы — подлинные.</p>
-</div></section>
+        <div class="scard">
+          <div>
+            <div class="eyebrow">Смета против чертежей</div>
+            <h3>Построчная сверка с проектом</h3>
+            <div class="sprice">По расчёту</div>
+            <div class="sterm">Индивидуальный расчёт по объёму сметы и ПД</div>
+            <ul>
+              <li>Сплошная сверка всех позиций сметы с проектной и рабочей документацией.</li>
+              <li>Лист директора + акт для заказчика + закрытая карта сметы только для подрядчика + 30 минут разбора.</li>
+              <li>ИП, публичная оферта, безналичный счёт без НДС (УСН), −20 % со второго объекта.</li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost" href="#radarForm">Запросить расчёт</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section id="poluchite"><div class="wrap">
-  <div class="eyebrow">Что вы получаете</div>
-  <h2>Что у вас будет на руках</h2>
-  <div class="grid3">
-    <div class="card"><h3>Одна страница для директора</h3><p>Сколько денег под риском — одной цифрой и с номерами позиций сметы. На объекте из примера выше это 15,6 млн ₽: вторая скважина и второй резервуар. Что сверено и что нет — числом позиций. До какого момента вопрос о цене ещё можно поставить: до подачи заявки или до начала конкретных работ. И три шага на эту неделю: запрос разъяснений или письмо заказчику, допсоглашение, приостановка — с пунктами закона.</p></div>
-    <div class="card"><h3>Акт для заказчика</h3><p>Только то, что есть в проекте и нет в смете: лист проекта, позиция, сумма. Его можно прикладывать к письму.</p></div>
-    <div class="card"><h3>Карта сметы — только для вас</h3><p>Где смета недодаёт — вопрос о цене ставите до начала работ. Где смета платит за то, чего нет в проекте, — эти деньги не закладывайте в прибыль и не предъявляйте к приёмке, если работу не делали: при проверке их могут снять. Где смета платит с запасом — там ваш заработок. Карту заказчику не пересылайте: мы её к акту не прикладываем.</p></div>
-  </div>
-  <p class="muted" style="max-width:44em;margin-top:18px">Решение по цене контракта принимает заказчик; мы даём обоснованную позицию с листом и позицией по каждой строке.</p>
-</div></section>
+  <section id="faq">
+    <div class="wrap" style="max-width:860px">
+      <div class="eyebrow">Безопасность и границы</div>
+      <h2>Вопросы перед отправкой номера закупки</h2>
+      <details>
+        <summary>Конфиденциальность: куда попадают наши файлы и кто о них знает?</summary>
+        <p>Пакет из ЕИС скачивается автоматически без уведомления площадки или заказчика. Файлы рабочей документации, которые вы передаёте сами, удаляются до истечения 10 рабочих дней после сдачи отчёта. По вашему запросу до начала работы заключаем отдельное соглашение о конфиденциальности.</p>
+      </details>
+      <details>
+        <summary>Что если расхождений между сметой и проектом не найдётся?</summary>
+        <p>Вы получаете акт сплошной проверки с подтверждением, что в проверенном периметре упущений нет, и отдельный перечень позиций, которые невозможно проверить из-за отсутствия документов в пакете заказчика. Для директора перед торгами это спокойная опора для расчёта цены заявки.</p>
+      </details>
+      <details>
+        <summary>Какие форматы смет вы принимаете?</summary>
+        <p>Читаем сметы в Excel (.xlsx, .xls), Word и PDF, а также PDF-комплекты проектной документации.</p>
+      </details>
+    </div>
+  </section>
+</main>
 
-<section id="price"><div class="wrap">
-  <div class="eyebrow">Стоимость</div>
-  <h2>Стоимость проверки</h2>
-  <div class="расчёт">
-    <p>Экспресс-проверка сметы — <b>5 000 ₽</b>, за один рабочий день с оплаты. Полная сверка с проектом — по расчёту под вашу закупку: стоимость зависит от объёма сметы и проекта. Пришлите номер закупки — в ответ придёт расчёт и срок.</p>
-    <a class="btn" href="#zayavka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8h6M9 12h6M9 16h4" fill="none" stroke="currentColor" stroke-width="2"/></svg>Получить расчёт</a>
-  </div>
-  <div class="grid2" style="margin-bottom:28px">
-    <div class="card"><h3>Экспресс-проверка сметы — 5 000 ₽, в день оплаты</h3>
-      <p>Нужен только номер закупки — документацию заберём из ЕИС сами. Смета проверяется сама против себя: объём в заголовке раздела против объёма, посчитанного внутри; разделы, заведённые без позиций; работы без материалов; арифметика, задвоенные позиции, аномалии цен. Проект не нужен, от вас — только номер закупки. Сумма расхождения указывается там, где она есть в смете или считается из итога раздела; где стоимости в смете нет — приводится объём. Если сметы в закупке нет, скажем об этом до счёта. Результат — в день оплаты, если она пришла в рабочее время, иначе на следующий рабочий день.</p>
-      <p class="muted">На школе с ценой контракта свыше 100 млн ₽ такая проверка дала расхождение объёмов в двух разделах на 4,5 млн ₽ и ещё один раздел, заведённый без единой позиции, — без единого листа проекта.</p></div>
-    <div class="card"><h3>Полная сверка с проектом — по расчёту</h3>
-      <p>Смета сверяется с проектной документацией построчно, все позиции подряд. Находит то, чего в смете нет вовсе: работы, материалы и оборудование, предусмотренные проектом и не учтённые сметой.</p>
-      <p>Начать можно тоже с номера закупки: проект и смету из ЕИС соберём сами. Если у вас есть то, чего в ЕИС нет, — рабочая документация, заключение экспертизы, подписанный контракт с допсоглашениями, смета в файле сметной программы, — пришлите, сверка будет точнее.</p>
-      <p class="muted">На той же школе сверх экспресс-проверки нашлась ведомость малых архитектурных форм — около 150 единиц, в смете ни одной позиции. Из сметы этого не видно: этой работы там просто нет.</p></div>
-  </div>
-  <p class="muted" style="max-width:44em;margin-bottom:24px">Стоимость экспресс-проверки засчитывается в полную сверку, если заказать её в течение 30 дней.</p>
-  <div class="legend"><b>Срок полной сверки — от 2 рабочих дней;</b> точный называем вместе с ценой. Считаем со следующего рабочего дня после оплаты и получения документов. Точную стоимость и срок полной сверки называем после бесплатной диагностики, до оплаты. Если нужно срочно, сделаем вдвое быстрее — это войдёт в расчёт. Оплата по счёту, безналично, до начала работы. НДС не облагается: упрощённая система, п. 2 ст. 346.11 НК РФ. Условия работы — в <a href="oferta.html" style="color:var(--ink);text-decoration-color:var(--line)">публичной оферте</a>.</div>
-  <div class="grid2" style="margin-top:24px">
-    <div class="card"><h3>Если расхождений нет</h3><p>Это тоже результат: у вас на руках документ «проверено сплошь, упущений нет», и вы знаете, что по документам закупки к смете вопросов нет. Отдельным листом идёт то, что проверить не удалось, и почему — чаще всего причина в неполноте переданной документации.</p></div>
-    <div class="card"><h3>Как платить</h3><p>Счёт выставляем в ответ на ваш запрос — после того, как назвали цену и вы согласились. Работаем по договору-оферте — отдельный договор подписывать не нужно, но по вашему запросу подпишем. По завершении — акт.</p></div>
-  </div>
-  <div class="связь">
-    <a class="btn wa" href="https://wa.me/79931500747" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.5-5.3A8.5 8.5 0 1 1 21 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Написать в WhatsApp — нужен только номер закупки</a>
-    <a class="btn ghost tg" href="https://t.me/smeta_lupa_bot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l5 2 2 6 3-4 5 4 3-15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Telegram-бот</a>
-    <a class="btn small ghost of" href="oferta.html">Читать оферту</a>
-  </div>
-  
-  <p class="muted" style="max-width:44em;font-size:15px">Для начала нужна одна строка — номер закупки. Документацию заберём из ЕИС сами. Счёт на экспресс-проверку пришлём в течение рабочего дня, на полную сверку — после бесплатной диагностики, через 1–2 рабочих дня. Если для счёта чего-то не хватит, спросим одним сообщением. Можно и почтой — адрес <button type="button" class="копи" data-копи="zz_realt@mail.ru" title="нажмите, чтобы скопировать адрес">zz_realt@mail.ru</button>, в письме тоже достаточно номера закупки.</p>
-</div></section>
-
-<section id="how"><div class="wrap">
-  <div class="eyebrow">Как проходит</div>
-  <h2>Как проходит проверка сметы — по шагам</h2>
-  <div class="steps">
-    <div class="step"><h3>Вы присылаете номер закупки</h3><p>Или ссылку на архив, если документация не из ЕИС. Файлы — архивом на почту или ссылкой на облако. Контракт — если уже подписан. Отвечаем в течение рабочего дня.</p></div>
-    <div class="step"><h3>Цена, срок и счёт</h3><p>Экспресс-проверка: счёт в тот же рабочий день. Полная сверка: сначала бесплатная диагностика, 1–2 рабочих дня, — есть ли что искать, каких томов не хватает, цена и срок. Ни к чему вас не обязывает.</p></div>
-    <div class="step"><h3>Оплата и проверка</h3><p>Каждую позицию сметы, для которой в закупке есть чертежи, спецификации или ведомости, сверяем с ними. Разделы проекта сверяем и между собой: где архитектура расходится с конструкциями, а сети — с генпланом, показываем обе версии с листами. Что сверить не с чем, перечисляем отдельным списком. Экспресс — в день оплаты, если она пришла в рабочее время. Полная сверка — от 2 рабочих дней, точный срок называем вместе с ценой; отсчёт со следующего дня после оплаты.</p></div>
-    <div class="step"><h3>Файл и разбор</h3><p>Страница для директора, акт для заказчика и карта сметы только для вас. Разбираем результат: какие строки сильнее, с чего начать и до какого момента. Ваши файлы после этого удаляются.</p></div>
-  </div>
-</div></section>
-
-<section class="tihaya"><div class="wrap">
-  <div class="eyebrow">Почему сейчас, а не потом</div>
-  <div class="grid2">
-    <div class="card"><h3>Вопрос до начала работ</h3><p>Проект определяет объём работ, смета — их цену (п. 1 ст. 743 ГК). Требования к материалам тоже задаёт проект, а смета — только цену; поэтому мы сверяем, всё ли из проекта оценено. Если предусмотренное проектом не учтено в смете, подрядчик обязан сообщить об этом заказчику, как только увидел (ст. 716 ГК). Письмо с таблицей до начала работ — это добросовестное уточнение документации.</p></div>
-    <div class="card"><h3>Если работу уже начали</h3><p>Пока работы не начаты, расхождение — вопрос к документации: вы предупреждаете заказчика и ждёте указаний (ст. 716 ГК). Кто начал и продолжил работу без предупреждения, потом не вправе на это ссылаться (п. 2 ст. 716 ГК).</p></div>
-  </div>
-</div></section>
-
-
-
-<section id="cheklist"><div class="wrap">
-  <div class="магнит">
+<footer>
+  <div class="wrap foot-row">
     <div>
-      <div class="eyebrow">Бесплатно</div>
-      <h3>Семь мест в смете, где упущения находятся чаще всего</h3>
-      <p>Разбор на две страницы: что за место, как оно выглядит в смете и как проверить его самому — без проекта, по одной смете. Файл откроется сразу после отправки, на следующей странице — без звонков и писем.</p>
+      <strong style="color:var(--ink)">Сверка сметы с проектом по госконтрактам</strong> · ИП Зайналабидова З. М. (ИНН 054602357166)<br>
+      <a href="oferta.html">Публичная оферта</a> · <a href="politika.html">Политика обработки данных</a>
     </div>
-    <form action="https://176-113-80-175.sslip.io/zayavka" method="POST">
-      <input type="hidden" name="_subject" value="ЧЕК-ЛИСТ — запрос с сайта">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://sverka-smet.ru/chek-list.html">
-      <div class="ловушка"><label>Не заполняйте это поле<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-      <input type="tel" name="Телефон" required placeholder="Телефон, +7" autocomplete="tel">
-      <button class="btn" type="submit" style="justify-content:center">Получить чек-лист</button>
-      <label class="мелко"><input type="checkbox" name="Согласие" value="да" required style="margin-right:6px"> Согласен на обработку данных по <a href="politika.html" target="_blank" rel="noopener">политике</a>. Звонить без вашей просьбы не будем.</label>
-    </form>
+    <div>
+      <a href="tel:+79931500747">+7 (993) 150-07-47</a> ·
+      <a href="https://wa.me/79931500747" rel="noopener">WhatsApp</a> ·
+      <a href="https://t.me/smeta_lupa_bot" rel="noopener">Telegram-бот</a>
+    </div>
   </div>
-</div></section>
+</footer>
 
-<section id="faq"><div class="wrap">
-  <div class="eyebrow">Вопросы, которые задают</div>
-  <h2>Что спрашивают до того, как прислать документы</h2>
-  <details><summary>Кто увидит нашу документацию?</summary><p>Работаем с ней только мы: документы не публикуются и никому не пересылаются. Обрабатываем их программами, в том числе в облачных сервисах; персональные данные из документов перед этим убираем. Заявка с сайта приходит к нам через сервис доставки форм. Файлы удаляем в течение 10 рабочих дней после сдачи результата, по вашей просьбе — раньше. По запросу подписываем соглашение о конфиденциальности до получения файлов.</p></details>
-  <details><summary>Заказчик скажет: «вы видели смету при заключении, возражений не было». Что тогда?</summary><p>Во многих госконтрактах прямо написано: нашёл расхождение в документации во время работы — сообщи заказчику. Если такой пункт есть и в вашем контракте, ваше письмо — это то, чего контракт от вас и требует. Эту формулировку смотрим по вашему контракту, а в отчёте видно, на какие листы проекта и позиции сметы в ней ссылаться.</p></details>
-  <details><summary>Это экспертиза сметы?</summary><p>Нет. Государственная экспертиза проверяет достоверность сметной стоимости и выдаёт заключение — это другая процедура, другой срок и другие деньги. Мы проверяем полноту сметы по проектной документации: позиция сметы против листа проекта. На выходе — таблица расхождений со ссылками на листы и позиции; с ней идут в переписку с заказчиком и к подписанию актов.</p></details>
-  <details><summary>Сколько это стоит?</summary><p>Экспресс-проверка сметы — 5 000 ₽. Полную сверку с проектом считаем под каждую закупку: стоимость зависит от числа позиций сметы и объёма проекта. Пришлите номер закупки — в ответ придёт расчёт и срок. Если искать нечего — скажем на диагностике, ещё до счёта.</p></details>
-  <details><summary>Как оформляются отношения и документы?</summary><p>Работаем по <a href="oferta.html" style="color:var(--ink);text-decoration-color:var(--line)">публичной оферте</a>: оплата счёта означает принятие её условий, отдельный договор подписывать не нужно — но по запросу подпишем, как и соглашение о конфиденциальности до передачи файлов. Закрываемся актом. Исполнитель работает на упрощённой системе, поэтому НДС в счёте нет.</p></details>
-  <details><summary>Нужен ли юрист?</summary><p>Для самой сверки не нужен. Вы получаете факты со ссылками на листы и позиции, и они же годятся приложением к письму заказчику или к акту о расхождениях документации. Юрист нужен, если дело дошло до претензии; тогда у него уже будет вся фактура.</p></details>
-  <details><summary>Коммерческие объекты, не только госконтракты?</summary><p>Да. Механика та же: проект против сметы. Меняется только то, на что ссылаемся в основании — контракт вместо 44-ФЗ.</p></details>
-  
-</div></section>
-
-
-<section id="zayavka" class="tihaya"><div class="wrap">
-  <div class="eyebrow">Заявка</div>
-  <h2>Оставьте заявку — ответим в течение рабочего дня</h2>
-  <p class="muted" style="max-width:44em;margin-bottom:24px">Достаточно номера закупки: документацию заберём из открытых источников сами. Диагностика бесплатная, она ни к чему вас не обязывает.</p>
-  <form class="форма" action="https://176-113-80-175.sslip.io/zayavka" method="POST">
-    <input type="hidden" name="_subject" value="ЗАЯВКА С САЙТА — проверка сметы">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_next" value="https://sverka-smet.ru/spasibo.html">
-    <div class="ловушка"><label>Не заполняйте это поле<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-
-    <div class="поле">
-      <label for="f-tel">Телефон <span class="обяз">*</span></label>
-      <input id="f-tel" name="Телефон" type="tel" required autocomplete="tel" placeholder="+7">
-    </div>
-
-<div class="поле">
-      <label for="f-mail">Электронная почта <span class="обяз">*</span></label>
-      <input id="f-mail" name="Почта" type="email" required autocomplete="email" placeholder="Сюда пришлём ответ и счёт">
-    </div>
-
-    <div class="поле">
-      <label for="f-zak">Номер закупки в ЕИС <span class="обяз">*</span></label>
-      <input id="f-zak" name="Закупка" type="text" required placeholder="19 цифр по 44-ФЗ, 11 по 223-ФЗ. По коммерческому объекту — ссылка на документацию">
-    </div>
-
-    <label class="согласие"><input type="checkbox" name="Согласие" value="да" required> Отправляя заявку, я соглашаюсь на обработку моих данных по <a href="politika.html" target="_blank" rel="noopener">политике обработки персональных данных</a> и принимаю условия <a href="oferta.html" target="_blank" rel="noopener">публичной оферты</a>.</label>
-      <button class="btn" type="submit" style="width:100%;justify-content:center">Отправить заявку</button>
-    <p class="подпись">Заявка уходит на почту исполнителя. Документы по этой форме не передаются — за ними напишем отдельно. Условия работы — <a href="oferta.html" style="color:var(--ink);text-decoration-color:var(--line)">публичная оферта</a>.</p>
-  </form>
-</div></section>
-
-<section class="final"><div class="wrap">
-  <div class="card">
-    <div><h2>Проверьте смету до того, как начнёте работы</h2><p class="muted">Пришлите номер закупки или ссылку на документацию — скажем, что нужно ещё, сколько это будет стоить и сколько займёт. Стоимость — <a href="#price" style="color:var(--ink);text-decoration-color:var(--line)">выше</a>, условия — <a href="oferta.html" style="color:var(--ink);text-decoration-color:var(--line)">в оферте</a>.</p></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#zayavka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8h6M9 12h6M9 16h4" fill="none" stroke="currentColor" stroke-width="2"/></svg>Оставить заявку</a><a class="btn ghost" href="tel:+79931500747"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.2 2.2z" fill="currentColor"/></svg>Позвонить</a></div>
-  </div>
-  <footer>
-    <div>Сверка сметы с проектом по госконтрактам. Строительные подрядчики, закупки по 44-ФЗ и 223-ФЗ, коммерческие объекты. Пример отчёта — закупка 2026 года, объект и заказчик не раскрываются.<br><span style="opacity:.75">Условия — публичная оферта, редакция 9 от 26.09.2026</span></div>
-    <div><a href="tel:+79931500747">+7 (993) 150-07-47</a> · <a href="https://wa.me/79931500747" rel="noopener">WhatsApp</a> · <a href="https://t.me/smeta_lupa_bot" rel="noopener">Telegram-бот</a> · <button type="button" class="копи" data-копи="zz_realt@mail.ru" title="нажмите, чтобы скопировать адрес">zz_realt@mail.ru</button> · <a href="oferta.html">Публичная оферта</a> · <a href="politika.html">Политика обработки персональных данных</a></div>
-  </footer>
-</div></section>
-
-
+<div class="m-sticky">
+  <a class="btn" href="#radarForm">Проверить лот · от 5 000 ₽</a>
+  <a class="btn btn-ghost" href="https://wa.me/79931500747" rel="noopener">WhatsApp</a>
 </div>
-<div class="sticky"><a class="btn" href="#zayavka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8h6M9 12h6M9 16h4" fill="none" stroke="currentColor" stroke-width="2"/></svg>Проверить смету за 5 000 ₽</a></div>
+
 
 <script>
 (function(){
-  var seg=document.querySelectorAll('.seg button'), items=document.querySelectorAll('#demoList li'), note=document.getElementById('demoNote');
-  seg.forEach(function(b){b.addEventListener('click',function(){
-    var v=b.dataset.view; seg.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-    var gone=0; items.forEach(function(li){var val=li.dataset[v]; li.querySelector('.v').textContent=val; var g=(v==='sm'&&li.dataset.gone); li.classList.toggle('gone',!!g); if(g)gone++;});
-    note.textContent = v==='sm' ? 'Четыре из шести строк в смете не совпадают с проектом. Всё подсвеченное подрядчик делает за свой счёт — если не найдёт до подписи.' : 'Переключите на «В смете» — увидите, что из проекта не дошло до цены контракта.';
-  })});
-  document.querySelectorAll('table').forEach(function(t){
-    var h=[].map.call(t.querySelectorAll('thead th'),function(x){return x.textContent});
-    t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(c,i){c.setAttribute('data-label',h[i]||'')})});
-  });
-  var tabs=document.querySelectorAll('.tab'), panels=document.querySelectorAll('.panel');
-  tabs.forEach(function(t){t.addEventListener('click',function(){
-    tabs.forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false')});
-    panels.forEach(function(p){ if(p.id===t.dataset.tab) p.setAttribute('data-active',''); else p.removeAttribute('data-active');});
-  })});
-})();
-</script>
-
-<script>
-document.querySelectorAll('.копи').forEach(function(b){
-  b.addEventListener('click',function(){
-    var а=b.getAttribute('data-копи'), было=b.textContent;
-    function сказать(){b.textContent='скопировано';b.classList.add('готово');
-      setTimeout(function(){b.textContent=было;b.classList.remove('готово')},1600);}
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(а).then(сказать,вручную);
-    } else {вручную();}
-    function вручную(){
-      var p=document.createElement('textarea');p.value=а;document.body.appendChild(p);
-      p.select();try{document.execCommand('copy');сказать();}catch(e){}
-      document.body.removeChild(p);
-    }
-  });
-});
-</script>
-
-<script>
-/* звонок-на-компьютере: на телефоне tel: открывает набор номера, на компьютере
-   чаще всего не открывает ничего — тогда вместо мёртвого нажатия копируем номер */
-(function(){
-  var телефонный = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-  if (телефонный) return;
-  document.querySelectorAll('a[href^="tel:"]').forEach(function(a){
-    a.addEventListener('click', function(e){
-      e.preventDefault();
-      var номер = a.getAttribute('href').replace('tel:','');
-      var было = a.textContent, узел = a.querySelector('svg');
-      function сказать(){
-        a.textContent = 'номер скопирован';
-        setTimeout(function(){ a.textContent = ''; if(узел) a.appendChild(узел);
-          a.appendChild(document.createTextNode(было.trim())); }, 1800);
-      }
-      function вручную(){
-        var p=document.createElement('textarea'); p.value=номер; document.body.appendChild(p);
-        p.select(); try{ document.execCommand('copy'); сказать(); }catch(err){}
-        document.body.removeChild(p);
-      }
-      if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(номер).then(сказать, вручную);
-      } else { вручную(); }
-    });
-  });
-})();
-</script>
-<script>
-(function(){var b=document.querySelector('[data-показать]');if(!b)return;
-b.addEventListener('click',function(){var tb=b.closest('.panel').querySelector('table');
-tb.classList.toggle('развёрнута');
-b.textContent=tb.classList.contains('развёрнута')?'Свернуть':'Показать все 6 строк';});})();
-(function(){var b=document.querySelector('.бург'),u=document.getElementById('menu');if(!b||!u)return;
-b.addEventListener('click',function(){var o=u.classList.toggle('открыто');b.setAttribute('aria-expanded',o?'true':'false');});
-u.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){u.classList.remove('открыто');b.setAttribute('aria-expanded','false');});});})();
-</script>
-
-<script>
-/* движение: появление при прокрутке, счётчики, пометки в таблице */
-(function(){
-  var d=document.documentElement; window.__двОК=true;
-  if(!d.classList.contains('дв')) return;
-  var телефон=matchMedia('(max-width:720px)').matches;
-  (function(){ var с=document.querySelector('.сетка'), готово=function(){d.classList.add('сеткаОК')};
-    if(с) с.addEventListener('animationend',готово); setTimeout(готово,3500); })();
-  (function(){ var л=document.querySelector('.лист'), р=document.querySelector('.рамка'); if(!л||!р) return;
-    var cs=getComputedStyle(л), bw=parseFloat(cs.borderTopWidth)||2, off=parseFloat(cs.outlineOffset)||0;
-    var w=л.offsetWidth, H=Math.min(innerHeight,1100), ns='http://www.w3.org/2000/svg';
-    р.style.left=-bw+'px'; р.style.top=-bw+'px'; р.style.width=w+'px'; р.style.height=H+'px';
-    var svg=document.createElementNS(ns,'svg'); svg.setAttribute('width',w); svg.setAttribute('height',H);
-    [[bw/2,bw,''],[-(off+.5),1,'нар']].forEach(function(z){ var e=z[0];
-      ['M'+w/2+' '+e+'H'+e+'V'+H,'M'+w/2+' '+e+'H'+(w-e)+'V'+H].forEach(function(dd){
-        var p=document.createElementNS(ns,'path'); p.setAttribute('d',dd); p.setAttribute('pathLength','1');
-        p.setAttribute('stroke-width',z[1]); if(z[2]) p.setAttribute('class',z[2]); svg.appendChild(p); }); });
-    р.appendChild(svg); })();
-  var выбор='.бот, .расчёт, section h2, section>.wrap>.eyebrow, section>.wrap>p.muted, .fact, .card, .step, .tabs, .panel, #price>.wrap>.tbl, #price>.wrap>.legend, .калк, .связь, .магнит, details, .форма, .final .card, footer';
-  var все=[].slice.call(document.querySelectorAll(выбор)).filter(function(e){return !e.closest('.hero')});
-  все.forEach(function(e){
-    e.classList.add('появ');
-    var i=0,p=e.previousElementSibling; while(p){ if(p.matches&&p.matches(выбор)) i++; p=p.previousElementSibling; }
-    e.style.setProperty('--i',Math.min(i,5));
-  });
-  document.querySelectorAll('.panel tbody').forEach(function(tb){
-    var k=0,j=0; [].forEach.call(tb.children,function(tr){
-      if(tr.classList.contains('ещё')){tr.style.setProperty('--j',j++);} else tr.style.setProperty('--i',k++);
-      var pl=tr.querySelector('.pill'); if(pl) pl.style.setProperty('--i',tr.classList.contains('ещё')?0:k-1);
-    });
-  });
-  /* счётчик: число набегает до своего значения, текст в конце — ровно исходный */
-  function счёт(el){
-    var исход=el.textContent, m=исход.match(/^(\D*?)(\d[\d\u00a0 ]*)(?:,(\d+))?(.*)$/);
-    if(!m) return; var цел=m[2].replace(/[\u00a0 ]/g,''), дроб=m[3]||'', знаков=дроб.length;
-    var цель=parseFloat(цел+(знаков?'.'+дроб:'')); if(!(цель>1)) return;
-    var t0=null, длит=телефон?1000:1500;
-    function кадр(t){ if(!t0) t0=t; var x=Math.min(1,(t-t0)/длит), e=1-Math.pow(1-x,3), v=цель*e;
-      var s=v.toFixed(знаков).replace('.',','); el.textContent=m[1]+s+m[4];
-      if(x<1) requestAnimationFrame(кадр); else el.textContent=исход; }
-    el.textContent=m[1]+(0).toFixed(знаков).replace('.',',')+m[4];
-    requestAnimationFrame(кадр);
+  var p = document.getElementById('i3P'), d = document.getElementById('i3D'), g = document.getElementById('i3G'), m = document.getElementById('i3M');
+  function calc(){
+    var pv = +p.value, dv = +d.value, gv = +g.value, mv = +m.value;
+    var loss = pv * gv / 100;
+    var net = pv * (mv/100 - dv/100 - gv/100);
+    document.getElementById('d3M').textContent = mv + ' %';
+    document.getElementById('d3P').textContent = pv + ' млн ₽';
+    document.getElementById('d3D').textContent = dv + ' %';
+    document.getElementById('d3G').textContent = gv + ' %';
+    document.getElementById('d3Out').textContent = loss.toFixed(2).replace('.', ',') + ' млн ₽';
+    document.getElementById('d3Txt').textContent = net <= 0
+      ? 'При плановой марже ' + mv + ' % и снижении на ' + dv + ' % эти пропуски уводят контракт в расчётный минус (' + net.toFixed(1).replace('.', ',') + ' млн ₽).'
+      : 'Из плановой маржи ' + mv + ' % после снижения на торгах и покрытия пропусков остаётся всего ' + net.toFixed(1).replace('.', ',') + ' млн ₽.';
   }
-  var io=new IntersectionObserver(function(список){
-    список.forEach(function(з){ if(!з.isIntersecting) return; var e=з.target; e.classList.add('видно'); io.unobserve(e);
-      if(e.classList.contains('fact')) счёт(e.querySelector('b'));
-      if(e.classList.contains('panel')) e.querySelectorAll('td.num').forEach(function(td){ if(/млн/.test(td.textContent)) счёт(td); });
-    });
-  },{rootMargin:'0px 0px -12% 0px',threshold:0.08});
-  все.forEach(function(e){io.observe(e)});
-  /* вкладка открыта позже — её строки показываются сразу при открытии */
-  document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){
-    var p=document.getElementById(t.dataset.tab); if(p){ requestAnimationFrame(function(){p.classList.add('видно')}); }
-  })});
-  /* обводка в примере: каждая находка рисуется по очереди */
-  document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){
-    var i=0; document.querySelectorAll('#demoList li').forEach(function(li){ li.style.setProperty('--i', li.classList.contains('gone')? i++ : 0); });
-  })});
+  [p,d,g,m].forEach(function(x){ x.addEventListener('input', calc); });
+  calc();
+
 })();
 </script>
 </body>
