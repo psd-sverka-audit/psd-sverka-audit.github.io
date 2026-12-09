@@ -140,6 +140,41 @@ h1 span{color:var(--amber)}
   border:1px solid var(--emerald);background:rgba(16,185,129,.12);color:#a7f3d0;font-size:13.5px;
 }
 
+/* Первая ступень: номер → паспорт на странице (09.12.2026) */
+[hidden]{display:none!important}
+.radar-grid-2{grid-template-columns:1fr auto}
+@media(max-width:740px){.radar-grid-2{grid-template-columns:1fr}}
+.msg-err{display:none;margin-top:10px;color:#fca5a5;font-size:14px}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;text-align:left}
+@media(max-width:740px){.ladder{grid-template-columns:1fr}}
+.lstep{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.lstep b{display:block;font-family:var(--f-mono);font-size:19px;color:var(--amber)}
+.lstep span{display:block;font-weight:600;font-size:15px;margin-top:2px}
+.lstep small{color:var(--muted);font-size:13px}
+.ladder-note{color:var(--muted);font-size:13.5px;margin-top:10px}
+.res{margin-top:22px;background:var(--panel);border:1px solid var(--amber);border-radius:10px;padding:20px 22px;text-align:left}
+.res-wait{display:flex;gap:14px;align-items:center}
+.res-wait small{color:var(--muted)}
+.spin{width:26px;height:26px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--amber);animation:sp 1s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.res-err{color:#fca5a5}
+.pasport{font-size:15px;line-height:1.5}
+.pasport h3{font-size:21px;margin:0 0 6px}
+.pasport h4{font-size:16px;color:var(--amber);margin:18px 0 6px}
+.pasport p{margin:0 0 8px;color:var(--ink)}
+.pasport ul{margin:0 0 6px;padding-left:20px}
+.pasport li{margin-bottom:5px;color:var(--ink)}
+.pasport .lead{color:var(--muted)}
+.next{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.next h3{font-size:19px;margin-bottom:12px}
+.next-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+@media(max-width:740px){.next-grid{grid-template-columns:1fr}}
+.nopt{display:flex;gap:10px;align-items:flex-start;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:13px;cursor:pointer;font-size:14px;color:var(--muted)}
+.nopt b{color:var(--ink);font-size:15px}
+.nopt input{margin-top:4px;accent-color:var(--amber)}
+.nopt:has(input:checked){border-color:var(--amber)}
+.next-nosmeta{color:var(--muted);margin-bottom:12px}
+
 /* Рентген реального лота сразу под строкой поиска */
 .xray{
   margin-top:28px;background:var(--panel);border:1px solid var(--line);
@@ -270,7 +305,7 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
     </ul>
     <div style="display:flex;gap:8px">
       <a class="btn btn-sm btn-ghost" href="https://t.me/smeta_lupa_bot" rel="noopener">Telegram-бот</a>
-      <a class="btn btn-sm" href="#radarForm">Проверить лот</a>
+      <a class="btn btn-sm" href="#radarForm">Паспорт лота — 0 ₽</a>
     </div>
   </div>
 </header>
@@ -278,25 +313,56 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
 <main id="top">
   <div class="hero">
     <div class="wrap hero-center">
-      <div class="pill-top">ЗАЩИТА МАРЖИ ПОДРЯДЧИКА · ВХОД ПО 19 ЦИФРАМ ЕИС</div>
+      <div class="pill-top">ДЛЯ ПОДРЯДЧИКОВ · 44-ФЗ И 223-ФЗ</div>
       <h1>Проверьте смету госконтракта до того, как <span>подпишете чужие пропуски</span></h1>
-      <p class="hero-lead">Вставьте номер закупки — документацию из ЕИС мы скачаем сами. Бесплатно посмотрим комплект и назовём цену проверки, а проверка покажет, какие работы из проекта не вошли в смету контракта и сколько их пришлось бы строить за свой счёт.</p>
+      <p class="hero-lead">Вставьте номер закупки — через 1–3 минуты здесь появится паспорт лота: аванс, обеспечение, сроки, штрафы и где в смете лежат деньги. Бесплатно, без регистрации и без телефона.</p>
 
-      <form class="radar-bar" id="radarForm" action="https://176-113-80-175.sslip.io/zayavka" method="POST">
-        <input type="hidden" name="_subject" value="ЗАЯВКА С САЙТА — проверка сметы">
-        <input type="hidden" name="_next" value="https://sverka-smet.ru/spasibo.html">
-        <div class="ловушка" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Не заполняйте это поле<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-        <div class="radar-grid">
-          <input type="text" name="Закупка" required placeholder="Вставьте 19 цифр закупки ЕИС (44-ФЗ), 11 цифр (223-ФЗ) или ссылку">
-          <input type="text" name="Контакт" required placeholder="Телефон (WhatsApp / Telegram) или эл. почта">
-          <button class="btn" type="submit">Проверить комплект →</button>
+      <form class="radar-bar" id="radarForm" novalidate>
+        <div class="radar-grid radar-grid-2">
+          <input type="text" id="nomerZak" inputmode="numeric" autocomplete="off" placeholder="Номер закупки или ссылка из ЕИС">
+          <button class="btn" type="submit" id="nomerBtn">Получить паспорт — 0 ₽</button>
         </div>
-        <div class="radar-sub">
-          <label><input type="checkbox" name="Согласие" value="да" required> Согласие с <a href="politika.html" target="_blank">политикой обработки данных</a></label>
-          <span>Первичный осмотр комплектности — 0 ₽ · экспресс-проверка сметы — от 5 000 ₽ (до 1 раб. дня)</span>
-        </div>
-        
+        <div class="msg-err" id="nomerErr"></div>
       </form>
+
+      <div class="ladder">
+        <div class="lstep"><b>0 ₽</b><span>Паспорт лота</span><small>Аванс, обеспечение, сроки, штрафы, есть ли смета. 1–3 минуты, здесь на странице</small></div>
+        <div class="lstep"><b>от 5 000 ₽</b><span>Экспресс-проверка сметы</span><small>Смета сама с собой: арифметика, единицы, повторы, работа без материала. До 1 рабочего дня</small></div>
+        <div class="lstep"><b>по расчёту</b><span>Сверка сметы с проектом</span><small>Что есть в проекте и не вошло в смету. Цену называем до оплаты, расчёт бесплатный</small></div>
+      </div>
+      <p class="ladder-note">Платные проверки — только когда в пакете закупки есть смета. Есть ли она, видно в паспорте до оплаты. <a href="#cena">Что входит в каждую ступень</a></p>
+
+      <div class="res" id="res" hidden>
+        <div class="res-wait" id="resWait">
+          <div class="spin"></div>
+          <div><b id="resStage">Скачиваем документацию из ЕИС…</b><br><small id="resHint">Обычно 1–3 минуты. Страницу можно не обновлять.</small></div>
+        </div>
+        <div class="res-err" id="resErr" hidden></div>
+        <article class="pasport" id="resBody" hidden></article>
+        <div class="next" id="resNext" hidden>
+          <h3>Что дальше по этой закупке</h3>
+          <div class="next-grid" id="nextPaid">
+            <label class="nopt"><input type="radio" name="stup" value="экспресс" checked><span><b>Экспресс-проверка сметы — от 5 000 ₽</b><br>Все позиции подряд: арифметика, единицы, повторы, работа без материала и материал без работы, выбивающиеся цены. До 1 рабочего дня после оплаты. Закажете сверку с проектом в течение 30 дней — 5 000 ₽ вычтем из её цены.</span></label>
+            <label class="nopt"><input type="radio" name="stup" value="сверка"><span><b>Сверка сметы с проектом — по расчёту</b><br>Что предусмотрено проектом и не вошло в смету. Цену и срок называем до оплаты, расчёт бесплатный.</span></label>
+          </div>
+          <p class="next-nosmeta" id="nextNoSmeta" hidden>В пакете этой закупки не нашлось сметы, которую можно разобрать, поэтому платную проверку по ней мы не предлагаем. Если смета у вас есть отдельно — напишите, посмотрим.</p>
+          <form id="orderForm" action="https://176-113-80-175.sslip.io/zayavka" method="POST">
+            <input type="hidden" name="_subject" id="orderSubj" value="ЗАЯВКА С САЙТА — экспресс-проверка сметы">
+            <input type="hidden" name="_next" value="https://sverka-smet.ru/spasibo.html">
+            <input type="hidden" name="Закупка" id="orderNomer">
+            <input type="hidden" name="Ступень" id="orderStup" value="экспресс">
+            <div class="ловушка" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Не заполняйте это поле<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+            <div class="radar-grid radar-grid-2">
+              <input type="text" name="Контакт" required placeholder="Эл. почта или телефон (WhatsApp / Telegram)">
+              <button class="btn" type="submit" id="orderBtn">Заказать</button>
+            </div>
+            <div class="radar-sub">
+              <label><input type="checkbox" name="Согласие" value="да" required> Согласие с <a href="politika.html" target="_blank">политикой обработки данных</a></label>
+              <span>Ответим туда, куда вы написали: на экспресс — счёт со ссылкой на оплату, на сверку — цена и срок. Звонить без вашей просьбы не будем.</span>
+            </div>
+          </form>
+        </div>
+      </div>
 
       <div class="xray" id="xray">
         <div class="xray-head">
@@ -418,21 +484,22 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
   <section id="cena">
     <div class="wrap">
       <div class="eyebrow">Стоимость и сроки</div>
-      <h2>Сначала смотрим комплект — потом выставляем счёт</h2>
-      <p class="sub">Наличие сметы и состав проекта проверяем до выставления счёта. Все цены называются заранее и фиксируются в счёте.</p>
+      <h2>Сначала бесплатный паспорт — потом, если нужно, проверка</h2>
+      <p class="sub">Есть ли в пакете смета, видно в паспорте до оплаты: без сметы платную проверку не предлагаем. Цена называется заранее и фиксируется в счёте.</p>
       <div class="steps-3">
         <div class="scard">
           <div>
             <div class="eyebrow">Бесплатно</div>
-            <h3>Паспорт лота и осмотр комплекта</h3>
+            <h3>Паспорт лота</h3>
             <div class="sprice">0 ₽</div>
-            <div class="sterm">Бот — сразу · осмотр комплекта — до 2 рабочих дней</div>
+            <div class="sterm">1–3 минуты, здесь на странице</div>
             <ul>
-              <li>В Telegram-боте <code>@smeta_lupa_bot</code>: аванс, обеспечение, допуски, пени и сроки по номеру закупки.</li>
-              <li>По заявке: проверяем полноту файлов в ЕИС и даём расчёт стоимости сверки.</li>
+              <li>Аванс, обеспечение, сроки, штрафы и пени, казначейское сопровождение — из извещения и проекта контракта.</li>
+              <li>Есть ли в пакете смета и где в ней лежат деньги по разделам.</li>
+              <li>Без регистрации и без телефона. То же — в Telegram-боте <code>@smeta_lupa_bot</code>.</li>
             </ul>
           </div>
-          <a class="btn btn-ghost" href="https://t.me/smeta_lupa_bot" rel="noopener">Запустить бота</a>
+          <a class="btn btn-ghost" href="#radarForm">Получить паспорт</a>
         </div>
 
         <div class="scard hot">
@@ -447,7 +514,7 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
               <li>Засчитывается в полную сверку с проектом в течение 30 дней.</li>
             </ul>
           </div>
-          <a class="btn" href="#radarForm">Заказать от 5 000 ₽</a>
+          <a class="btn" href="#radarForm">Начать с паспорта</a>
         </div>
 
         <div class="scard">
@@ -462,7 +529,7 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
               <li>ИП, публичная оферта, безналичный счёт без НДС (УСН), −20 % со второго объекта.</li>
             </ul>
           </div>
-          <a class="btn btn-ghost" href="#radarForm">Запросить расчёт</a>
+          <a class="btn btn-ghost" href="#radarForm">Начать с паспорта</a>
         </div>
       </div>
     </div>
@@ -503,7 +570,7 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
 </footer>
 
 <div class="m-sticky">
-  <a class="btn" href="#radarForm">Проверить лот · от 5 000 ₽</a>
+  <a class="btn" href="#radarForm">Паспорт лота — 0 ₽</a>
   <a class="btn btn-ghost" href="https://wa.me/79931500747" rel="noopener">WhatsApp</a>
 </div>
 
@@ -527,6 +594,124 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
   [p,d,g,m].forEach(function(x){ x.addEventListener('input', calc); });
   calc();
 
+})();
+
+/* Первая ступень: номер закупки → бесплатный паспорт лота на странице (09.12.2026) */
+(function(){
+  var API = 'https://176-113-80-175.sslip.io/ekspress';
+  var $ = function(id){ return document.getElementById(id); };
+  var form = $('radarForm'), inp = $('nomerZak'), btn = $('nomerBtn'), err = $('nomerErr');
+  var res = $('res'), wait = $('resWait'), stage = $('resStage'), hint = $('resHint');
+  var rerr = $('resErr'), body = $('resBody'), next = $('resNext');
+  var timer = null, started = 0;
+  function goal(n){ try{ ym(114950826,'reachGoal',n); }catch(e){} }
+
+  function nomerIz(s){
+    s = (s || '').trim();
+    var m = s.match(/regNumber=(\d{11,19})/i) || s.match(/(?:^|\D)(\d{19})(?:\D|$)/);
+    if (m) return m[1];
+    var d = s.replace(/\D/g, '');
+    return (d.length === 19 || d.length === 11) ? d : null;
+  }
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function risovat(text){
+    body.innerHTML = '';
+    var lines = text.split('\n').map(function(x){ return x.trim(); });
+    var ul = null, seenTitle = false;
+    for (var i = 0; i < lines.length; i++){
+      var L = lines[i];
+      if (!L){ ul = null; continue; }
+      if (/^- /.test(L)){
+        if (!ul){ ul = el('ul'); body.appendChild(ul); }
+        ul.appendChild(el('li', null, L.slice(2)));
+        continue;
+      }
+      ul = null;
+      if (/^Паспорт лота/.test(L)){ body.appendChild(el('h3', null, L)); seenTitle = true; continue; }
+      var j = i + 1; while (j < lines.length && !lines[j]) j++;
+      var isHead = seenTitle && L.length < 70 && !/[.:]$/.test(L) && j < lines.length && (/^- /.test(lines[j]) || /:$/.test(lines[j]));
+      body.appendChild(el(isHead ? 'h4' : 'p', !seenTitle ? 'lead' : null, L));
+    }
+    body.hidden = false;
+  }
+
+  function stop(){ if (timer){ clearTimeout(timer); timer = null; } btn.disabled = false; }
+
+  function pokazat(d, nomer){
+    if (d.статус === 'готово'){
+      stop(); wait.hidden = true;
+      risovat((d.части && d.части[0]) || '');
+      $('orderNomer').value = nomer;
+      var est = d.смета_есть !== false;
+      $('nextPaid').hidden = !est; $('orderForm').hidden = !est; $('nextNoSmeta').hidden = est;
+      next.hidden = false;
+      goal('pasport_gotov');
+      return;
+    }
+    if (d.статус === 'ошибка'){
+      stop(); wait.hidden = true;
+      rerr.textContent = d.почему || 'Не получилось. Попробуйте ещё раз.';
+      rerr.hidden = false;
+      if (/вручную/.test(rerr.textContent)){
+        $('orderNomer').value = nomer; $('nextPaid').hidden = true; $('nextNoSmeta').hidden = true;
+        $('orderSubj').value = 'ЗАЯВКА С САЙТА — паспорт не собрался, просит вручную';
+        $('orderStup').value = 'паспорт вручную'; $('orderBtn').textContent = 'Прислать паспорт';
+        $('orderForm').hidden = false; next.hidden = false;
+      }
+      return;
+    }
+    var sec = (Date.now() - started) / 1000;
+    if (d.статус === 'очередь' && d.место > 1){
+      stage.textContent = 'Перед вами в очереди закупок: ' + (d.место - 1) + '. Начнём сразу за ними.';
+    } else {
+      stage.textContent = sec < 25 ? 'Скачиваем документацию из ЕИС…'
+        : sec < 70 ? 'Разбираем смету и проект контракта…' : 'Собираем паспорт лота…';
+    }
+    hint.textContent = sec > 240 ? 'Большой пакет документов — ещё немного.' : 'Обычно 1–3 минуты. Страницу можно не обновлять.';
+  }
+
+  function oprosit(id, nomer){
+    if ((Date.now() - started) > 16 * 60 * 1000){
+      pokazat({статус:'ошибка', почему:'Сборка затянулась. Оставьте контакт — пришлём паспорт, как только он будет готов. Автоматически собрать паспорт не получилось, соберём вручную.'}, nomer);
+      return;
+    }
+    fetch(API + '/' + id, {cache:'no-store'}).then(function(r){ return r.json(); })
+      .then(function(d){ pokazat(d, nomer); if (d.статус === 'очередь' || d.статус === 'работа') timer = setTimeout(function(){ oprosit(id, nomer); }, 4000); })
+      .catch(function(){ timer = setTimeout(function(){ oprosit(id, nomer); }, 6000); });
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    err.style.display = 'none';
+    var nomer = nomerIz(inp.value);
+    if (!nomer){
+      err.textContent = 'Номер закупки — 19 цифр (44-ФЗ) или 11 цифр (223-ФЗ). Его видно в ЕИС в карточке закупки; можно вставить и ссылку на неё.';
+      err.style.display = 'block'; inp.focus(); return;
+    }
+    stop(); btn.disabled = true;
+    res.hidden = false; wait.hidden = false; rerr.hidden = true; body.hidden = true; next.hidden = true;
+    stage.textContent = 'Скачиваем документацию из ЕИС…';
+    started = Date.now(); goal('pasport_zapros');
+    res.scrollIntoView({behavior:'smooth', block:'start'});
+    fetch(API, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({nomer: nomer})})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (!d.id){ pokazat({статус:'ошибка', почему: d.почему || 'Не получилось. Попробуйте ещё раз.'}, nomer); return; }
+        if (d.статус === 'готово'){ oprosit(d.id, nomer); return; }
+        timer = setTimeout(function(){ oprosit(d.id, nomer); }, 3000);
+      })
+      .catch(function(){ pokazat({статус:'ошибка', почему:'Сервер не ответил. Проверьте связь и попробуйте ещё раз через минуту.'}, nomer); });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=stup]'), function(r){
+    r.addEventListener('change', function(){
+      var sv = r.value === 'сверка';
+      $('orderStup').value = r.value;
+      $('orderSubj').value = sv ? 'ЗАЯВКА С САЙТА — сверка с проектом, расчёт цены' : 'ЗАЯВКА С САЙТА — экспресс-проверка сметы';
+      $('orderBtn').textContent = sv ? 'Запросить расчёт' : 'Заказать';
+    });
+  });
 })();
 </script>
 </body>
