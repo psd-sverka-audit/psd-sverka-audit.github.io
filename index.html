@@ -445,8 +445,8 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
         <div class="next" id="resNext" hidden>
           <h3>Что дальше по этой закупке</h3>
           <div class="next-grid" id="nextPaid">
-            <label class="nopt"><input type="radio" name="stup" value="экспресс" checked><span><b>Лёгкий вход (экспресс-смета или 1 раздел с чертежом) — 2 900 ₽</b><br>Арифметика, единицы, повторы, работа без материала по всей смете либо сверка одного раздела с читаемым чертежом PDF. До 1 рабочего дня после оплаты. Закажете сверку объекта в течение 30 дней — 2 900 ₽ вычтем из её цены.</span></label>
-            <label class="nopt"><input type="radio" name="stup" value="сверка"><span><b>Сверка объекта с проектом — 9 900 ₽ (до 50 млн) · 14 900 ₽ (до 100 млн) · свыше 100 млн по заявке</b><br>Сверка читаемых таблиц PDF и Excel с вопросами заказчику. По объектам свыше 100 млн ₽ и комплектам со сканами без текстового слоя оцениваем документы и отвечаем в течение рабочего дня.</span></label>
+            <label class="nopt"><input type="radio" name="stup" value="экспресс" checked><span><b id="optExpTitle">Лёгкий вход (экспресс-смета или 1 раздел с чертежом) — 2 900 ₽</b><br>Арифметика, единицы, повторы, работа без материала по всей смете либо сверка одного раздела с читаемым чертежом PDF. До 1 рабочего дня после оплаты. Закажете сверку объекта в течение 30 дней — 2 900 ₽ вычтем из её цены.</span></label>
+            <label class="nopt"><input type="radio" name="stup" value="сверка"><span><b id="optSvTitle">Сверка объекта с проектом — 9 900 ₽ (до 50 млн) · 14 900 ₽ (до 100 млн) · свыше 100 млн по заявке</b><br><span id="optSvDesc">Сверка читаемых таблиц PDF и Excel с вопросами заказчику. По объектам свыше 100 млн ₽ и комплектам со сканами без текстового слоя оцениваем документы и отвечаем в течение рабочего дня.</span></span></label>
           </div>
           <p class="next-nosmeta" id="nextNoSmeta" hidden>В пакете этой закупки не нашлось сметы, которую можно разобрать, поэтому платную проверку по ней мы не предлагаем. Если смета у вас есть отдельно — напишите, посмотрим.</p>
           <form id="orderForm" action="https://176-113-80-175.sslip.io/zayavka" method="POST">
@@ -456,12 +456,12 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
             <input type="hidden" name="Ступень" id="orderStup" value="экспресс">
             <div class="ловушка" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Не заполняйте это поле<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
             <div class="radar-grid radar-grid-2">
-              <input type="text" name="Контакт" required placeholder="Эл. почта или телефон (WhatsApp / Telegram)">
-              <button class="btn" type="submit" id="orderBtn">Заказать</button>
+              <input type="text" name="Контакт" required placeholder="Эл. почта или телефон для чека (+7...)">
+              <button class="btn" type="submit" id="orderBtn">Перейти к оплате — 2 900 ₽</button>
             </div>
             <div class="radar-sub">
               <label><input type="checkbox" name="Согласие" value="да" required> Согласие с <a href="politika.html" target="_blank">политикой обработки данных</a></label>
-              <span>Ответим туда, куда вы написали: на экспресс — счёт со ссылкой на оплату, на сверку — цена и срок. Звонить без вашей просьбы не будем.</span>
+              <span id="orderHint">Перейдёте на защищённую страницу оплаты Т-Банка (карта / СБП), кассовый чек придёт на указанный контакт.</span>
             </div>
           </form>
         </div>
@@ -647,7 +647,32 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
               <li>Сначала оцениваем документы, потом называем точную цену до оплаты.</li>
             </ul>
           </div>
-          <a class="btn btn-ghost" href="#sverka">Оставить заявку</a>
+          <a class="btn btn-ghost" href="#expertBox" id="openExpertBtn">Оставить заявку</a>
+        </div>
+      </div>
+
+      <div class="res" id="expertBox" hidden style="margin-top:20px;max-width:760px;margin-left:auto;margin-right:auto">
+        <div class="next" style="margin-top:0;border-top:0;padding-top:0">
+          <h3>Заявка на расчёт (свыше 100 млн ₽ или комплект со сканами)</h3>
+          <p style="font-size:14px;color:var(--muted);margin:0 0 12px">Оценим объём документов и ответим со стоимостью и сроком в течение рабочего дня — до всякой оплаты.</p>
+          <form action="https://176-113-80-175.sslip.io/zayavka" method="POST">
+            <input type="hidden" name="_subject" value="ЗАЯВКА С САЙТА — экспертный аудит по заявке">
+            <input type="hidden" name="_next" value="https://sverka-smet.ru/spasibo.html">
+            <input type="hidden" name="Ступень" value="по заявке">
+            <div class="ловушка" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Не заполняйте это поле<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+            <div class="radar-grid radar-grid-2" style="margin-bottom:8px">
+              <input type="text" name="Закупка" placeholder="Номер закупки или ссылка из ЕИС (если есть)">
+              <input type="text" name="Контакт" required placeholder="Эл. почта или телефон (WhatsApp / Telegram)">
+            </div>
+            <div class="radar-grid radar-grid-2">
+              <input type="text" name="Комментарий" placeholder="Коротко: объём / сканы / срок">
+              <button class="btn" type="submit">Запросить расчёт</button>
+            </div>
+            <div class="radar-sub">
+              <label><input type="checkbox" name="Согласие" value="да" required> Согласие с <a href="politika.html" target="_blank">политикой обработки данных</a></label>
+              <span>Звонить без вашей просьбы не будем.</span>
+            </div>
+          </form>
         </div>
       </div>
     </div>
@@ -721,7 +746,8 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
   var form = $('radarForm'), inp = $('nomerZak'), btn = $('nomerBtn'), err = $('nomerErr');
   var res = $('res'), wait = $('resWait'), stage = $('resStage'), hint = $('resHint');
   var rerr = $('resErr'), body = $('resBody'), next = $('resNext');
-  var timer = null, started = 0;
+  var timer = null, started = 0, curTarif = null, curExp = 2900;
+  function rub(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽'; }
   function goal(n){ try{ ym(114950826,'reachGoal',n); }catch(e){} }
 
   function nomerIz(s){
@@ -761,6 +787,22 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
       stop(); wait.hidden = true;
       risovat((d.части && d.части[0]) || '');
       $('orderNomer').value = nomer;
+      curExp = d.цена_экспресс || 2900;
+      curTarif = d.тариф_сверки || null;
+      var expT = $('optExpTitle'), svT = $('optSvTitle'), svD = $('optSvDesc');
+      if (expT) expT.textContent = 'Лёгкий вход (экспресс-смета или 1 раздел с чертежом) — ' + rub(curExp);
+      if (svT && svD){
+        if (curTarif === 9900){
+          svT.textContent = 'Сверка объекта с проектом — ' + rub(9900) + ' (контракт до 50 млн ₽)';
+          svD.textContent = 'Читаемые таблицы PDF и Excel с вопросами заказчику. Если в комплекте окажутся растровые фото-сканы без текстового слоя — согласуем отдельно до начала работы.';
+        } else if (curTarif === 14900){
+          svT.textContent = 'Сверка объекта с проектом — ' + rub(14900) + ' (контракт 50–100 млн ₽)';
+          svD.textContent = 'Читаемые таблицы PDF и Excel с вопросами заказчику. Если в комплекте окажутся растровые фото-сканы без текстового слоя — согласуем отдельно до начала работы.';
+        } else {
+          svT.textContent = 'Сверка объекта с проектом — по заявке (расчёт за 1 рабочий день)';
+          svD.textContent = 'Контракт свыше 100 млн ₽ или цена не указана в карточке: оцениваем документы и отвечаем со стоимостью и сроком в течение рабочего дня до оплаты.';
+        }
+      }
       var est = d.смета_есть !== false;
       if (est) document.querySelector('input[name="stup"]:checked').dispatchEvent(new Event('change'));
       $('nextPaid').hidden = !est; $('orderForm').hidden = !est; $('nextNoSmeta').hidden = est;
@@ -826,11 +868,36 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
   Array.prototype.forEach.call(document.querySelectorAll('input[name=stup]'), function(r){
     r.addEventListener('change', function(){
       var sv = r.value === 'сверка';
-      $('orderStup').value = r.value;
-      $('orderSubj').value = sv ? 'ЗАЯВКА С САЙТА — сверка с проектом, расчёт цены' : 'ЗАЯВКА С САЙТА — экспресс-проверка сметы';
-      $('orderBtn').textContent = sv ? 'Запросить расчёт' : 'Заказать';
+      var hintEl = $('orderHint');
+      if (!sv){
+        $('orderStup').value = 'экспресс';
+        $('orderSubj').value = 'ЗАЯВКА С САЙТА — экспресс-проверка сметы';
+        $('orderBtn').textContent = 'Перейти к оплате — ' + rub(curExp);
+        if (hintEl) hintEl.textContent = 'Перейдёте на защищённую страницу оплаты Т-Банка (карта / СБП), кассовый чек придёт на указанный контакт.';
+      } else if (curTarif){
+        $('orderStup').value = 'авто_сверка';
+        $('orderSubj').value = 'ЗАЯВКА С САЙТА — сверка объекта (' + rub(curTarif) + ')';
+        $('orderBtn').textContent = 'Перейти к оплате — ' + rub(curTarif);
+        if (hintEl) hintEl.textContent = 'Перейдёте на защищённую страницу оплаты Т-Банка (карта / СБП), кассовый чек придёт на указанный контакт.';
+      } else {
+        $('orderStup').value = 'сверка';
+        $('orderSubj').value = 'ЗАЯВКА С САЙТА — сверка с проектом, расчёт цены';
+        $('orderBtn').textContent = 'Запросить расчёт';
+        if (hintEl) hintEl.textContent = 'Ответим туда, куда вы написали, со стоимостью и сроком в течение рабочего дня. Звонить без вашей просьбы не будем.';
+      }
     });
   });
+
+  var openExp = $('openExpertBtn'), expBox = $('expertBox');
+  if (openExp && expBox){
+    openExp.addEventListener('click', function(e){
+      e.preventDefault();
+      expBox.hidden = false;
+      expBox.scrollIntoView({behavior:'smooth', block:'center'});
+      var inpC = expBox.querySelector('input[name="Контакт"]');
+      if (inpC) setTimeout(function(){ inpC.focus(); }, 250);
+    });
+  }
 })();
 </script>
 </body>
