@@ -406,6 +406,7 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
       <li><a href="#faq">Конфиденциальность</a></li>
     </ul>
     <div style="display:flex;gap:8px">
+      <a class="btn btn-sm btn-ghost" href="https://176-113-80-175.sslip.io/proverka">Загрузить файлы</a>
       <a class="btn btn-sm btn-ghost" href="https://t.me/smeta_lupa_bot" rel="noopener">Telegram-бот</a>
       <a class="btn btn-sm" href="#radarForm">Паспорт лота — 0 ₽</a>
     </div>
@@ -426,7 +427,7 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
         <div class="msg-err" id="nomerErr" role="alert"></div>
       </form>
 
-      <p class="file-contact">Документы уже у вас? <a href="https://wa.me/79931500747" rel="noopener">Напишите в WhatsApp</a> или <a href="https://t.me/smeta_lupa_bot" rel="noopener">откройте Telegram-бота</a>.</p>
+      <p class="file-contact">Чертежи и смета уже на руках? <a class="btn btn-sm" style="margin:4px 6px" href="https://176-113-80-175.sslip.io/proverka">Загрузить чертежи и смету</a> <span style="color:var(--muted)">или напишите в <a href="https://t.me/smeta_lupa_bot" rel="noopener">Telegram-бот</a> / <a href="https://wa.me/79931500747" rel="noopener">WhatsApp</a>.</span></p>
 
       <div class="ladder">
         <div class="lstep"><b>0 ₽</b><span>Паспорт лота</span><small>Аванс, обеспечение, сроки, штрафы, есть ли смета. 1–3 минуты, здесь на странице</small></div>
@@ -445,10 +446,14 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
         <div class="next" id="resNext" hidden>
           <h3>Что дальше по этой закупке</h3>
           <div class="next-grid" id="nextPaid">
-            <label class="nopt"><input type="radio" name="stup" value="экспресс" checked><span><b id="optExpTitle">Лёгкий вход (экспресс-смета или 1 раздел с чертежом) — 2 900 ₽</b><br>Арифметика, единицы, повторы, работа без материала по всей смете либо сверка одного раздела с читаемым чертежом PDF. До 1 рабочего дня после оплаты. Закажете сверку объекта в течение 30 дней — 2 900 ₽ вычтем из её цены.</span></label>
-            <label class="nopt"><input type="radio" name="stup" value="сверка"><span><b id="optSvTitle">Сверка объекта с проектом — 9 900 ₽ (до 50 млн) · 14 900 ₽ (до 100 млн) · свыше 100 млн по заявке</b><br><span id="optSvDesc">Сверка читаемых таблиц PDF и Excel с вопросами заказчику. По объектам свыше 100 млн ₽ и комплектам со сканами без текстового слоя оцениваем документы и отвечаем в течение рабочего дня.</span></span></label>
+            <label class="nopt"><input type="radio" name="stup" value="экспресс" checked><span><b id="optExpTitle">Экспресс-проверка сметы из ЕИС — 2 900 ₽</b><br>Арифметика, единицы, повторы, работа без материала по всей смете из ЕИС. До 1 рабочего дня после оплаты. Если нужна сверка 1 раздела с вашим чертежом PDF — загрузите файлы в веб-кабинете.</span></label>
+            <label class="nopt"><input type="radio" name="stup" value="сверка"><span><b id="optSvTitle">Сверка объекта с проектом — 9 900 ₽ (до 50 млн) · 14 900 ₽ (до 100 млн) · свыше 100 млн по заявке</b><br><span id="optSvDesc">Сверка читаемых таблиц PDF и Excel с вопросами заказчику. Оплата — только после загрузки ваших чертежей и бесплатного показа сводки с 1 находкой на чертеже.</span></span></label>
           </div>
-          <p class="next-nosmeta" id="nextNoSmeta" hidden>В пакете этой закупки не нашлось сметы, которую можно разобрать, поэтому платную проверку по ней мы не предлагаем. Если смета у вас есть отдельно — напишите, посмотрим.</p>
+          <div id="uploadStepBox" hidden style="margin:12px 0;padding:14px 16px;border:1px solid var(--amber);border-radius:8px;background:var(--panel-2);text-align:left">
+            <p style="margin:0 0 10px;font-size:14px;color:var(--ink)"><b>В ЕИС часто нет рабочих чертежей.</b> Загрузите PDF проекта и смету — за 30 секунд бесплатно покажем сводку и 1 находку на чертеже до оплаты.</p>
+            <a class="btn" id="goProverkaBtn" href="https://176-113-80-175.sslip.io/proverka">Загрузить чертежи и смету для сверки →</a>
+          </div>
+          <p class="next-nosmeta" id="nextNoSmeta" hidden>В пакете этой закупки не нашлось сметы, которую можно разобрать, поэтому платную проверку по ней мы не предлагаем. Если смета у вас есть отдельно — загрузите её в <a href="https://176-113-80-175.sslip.io/proverka">кабинет проверки</a> или напишите нам.</p>
           <form id="orderForm" action="https://176-113-80-175.sslip.io/zayavka" method="POST">
             <input type="hidden" name="_subject" id="orderSubj" value="ЗАЯВКА С САЙТА — экспресс-проверка сметы">
             <input type="hidden" name="_next" value="https://sverka-smet.ru/spasibo.html">
@@ -617,7 +622,10 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
               <li>Засчитывается в сверку объекта при заказе в течение 30 дней.</li>
             </ul>
           </div>
-          <a class="btn" href="#radarForm">Начать с паспорта</a>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <a class="btn" href="#radarForm">По номеру ЕИС</a>
+            <a class="btn btn-ghost btn-sm" href="https://176-113-80-175.sslip.io/proverka">Загрузить 1 раздел (PDF + Excel)</a>
+          </div>
         </div>
 
         <div class="scard">
@@ -632,7 +640,7 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
               <li>ИП, публичная оферта, счёт без НДС (УСН), −20 % со второго объекта.</li>
             </ul>
           </div>
-          <a class="btn btn-ghost" href="#radarForm">Начать с паспорта</a>
+          <a class="btn" href="https://176-113-80-175.sslip.io/proverka">Загрузить чертежи и смету</a>
         </div>
 
         <div class="scard">
@@ -713,8 +721,8 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
 </footer>
 
 <div class="m-sticky">
-  <a class="btn" href="#radarForm">Паспорт лота — 0 ₽</a>
-  <a class="btn btn-ghost" href="https://wa.me/79931500747" rel="noopener">WhatsApp</a>
+  <a class="btn" href="#radarForm">Паспорт ЕИС — 0 ₽</a>
+  <a class="btn btn-ghost" href="https://176-113-80-175.sslip.io/proverka">Загрузить файлы</a>
 </div>
 
 
@@ -790,14 +798,14 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
       curExp = d.цена_экспресс || 2900;
       curTarif = d.тариф_сверки || null;
       var expT = $('optExpTitle'), svT = $('optSvTitle'), svD = $('optSvDesc');
-      if (expT) expT.textContent = 'Лёгкий вход (экспресс-смета или 1 раздел с чертежом) — ' + rub(curExp);
+      if (expT) expT.textContent = 'Экспресс-проверка сметы из ЕИС — ' + rub(curExp);
       if (svT && svD){
         if (curTarif === 9900){
           svT.textContent = 'Сверка объекта с проектом — ' + rub(9900) + ' (контракт до 50 млн ₽)';
-          svD.textContent = 'Читаемые таблицы PDF и Excel с вопросами заказчику. Если в комплекте окажутся растровые фото-сканы без текстового слоя — согласуем отдельно до начала работы.';
+          svD.textContent = 'Сначала загрузите читаемые чертежи PDF и смету Excel: бесплатно покажем сводку и 1 находку на чертеже, оплата — после проверки файлов.';
         } else if (curTarif === 14900){
           svT.textContent = 'Сверка объекта с проектом — ' + rub(14900) + ' (контракт 50–100 млн ₽)';
-          svD.textContent = 'Читаемые таблицы PDF и Excel с вопросами заказчику. Если в комплекте окажутся растровые фото-сканы без текстового слоя — согласуем отдельно до начала работы.';
+          svD.textContent = 'Сначала загрузите читаемые чертежи PDF и смету Excel: бесплатно покажем сводку и 1 находку на чертеже, оплата — после проверки файлов.';
         } else {
           svT.textContent = 'Сверка объекта с проектом — по заявке (расчёт за 1 рабочий день)';
           svD.textContent = 'Контракт свыше 100 млн ₽ или цена не указана в карточке: оцениваем документы и отвечаем со стоимостью и сроком в течение рабочего дня до оплаты.';
@@ -869,21 +877,25 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
     r.addEventListener('change', function(){
       var sv = r.value === 'сверка';
       var hintEl = $('orderHint');
+      var upBox = $('uploadStepBox');
       if (!sv){
+        if (upBox) upBox.hidden = true;
         $('orderStup').value = 'экспресс';
         $('orderSubj').value = 'ЗАЯВКА С САЙТА — экспресс-проверка сметы';
         $('orderBtn').textContent = 'Перейти к оплате — ' + rub(curExp);
         if (hintEl) hintEl.textContent = 'Перейдёте на защищённую страницу оплаты Т-Банка (карта / СБП), кассовый чек придёт на указанный контакт.';
-      } else if (curTarif){
-        $('orderStup').value = 'авто_сверка';
-        $('orderSubj').value = 'ЗАЯВКА С САЙТА — сверка объекта (' + rub(curTarif) + ')';
-        $('orderBtn').textContent = 'Перейти к оплате — ' + rub(curTarif);
-        if (hintEl) hintEl.textContent = 'Перейдёте на защищённую страницу оплаты Т-Банка (карта / СБП), кассовый чек придёт на указанный контакт.';
       } else {
         $('orderStup').value = 'сверка';
-        $('orderSubj').value = 'ЗАЯВКА С САЙТА — сверка с проектом, расчёт цены';
-        $('orderBtn').textContent = 'Запросить расчёт';
-        if (hintEl) hintEl.textContent = 'Ответим туда, куда вы написали, со стоимостью и сроком в течение рабочего дня. Звонить без вашей просьбы не будем.';
+        if (upBox) upBox.hidden = false;
+        if (curTarif){
+          $('orderSubj').value = 'ЗАЯВКА С САЙТА — помощь с комплектом для сверки (' + rub(curTarif) + ')';
+          $('orderBtn').textContent = 'Или оставить контакт — поможем с комплектом';
+          if (hintEl) hintEl.textContent = 'Без оплаты сейчас. Оплата сверки с проектом открывается только после загрузки ваших чертежей и бесплатного показа сводки.';
+        } else {
+          $('orderSubj').value = 'ЗАЯВКА С САЙТА — сверка с проектом, расчёт цены';
+          $('orderBtn').textContent = 'Запросить расчёт';
+          if (hintEl) hintEl.textContent = 'Ответим туда, куда вы написали, со стоимостью и сроком в течение рабочего дня. Звонить без вашей просьбы не будем.';
+        }
       }
     });
   });
