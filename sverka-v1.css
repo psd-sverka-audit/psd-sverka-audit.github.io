@@ -1,4 +1,5 @@
-#sverka-proekt{container-type:inline-size}
+#sverka-proekt{container-type:inline-size;max-width:100%;overflow-x:clip}
+html,body{max-width:100%;overflow-x:clip}
 #sverka-proekt .sk-page{--ink:#19191b;--blue:#086ce0;--green:#00873b;--yellow:#ffc51b;--rose:#ec424b;--paper:#fff;--shade:#434545;color:var(--ink);background:var(--paper);position:relative;font:16px/1.45 "Segoe UI",Arial,sans-serif;text-align:center;isolation:isolate;letter-spacing:0;min-height:clamp(500px,64cqw,715px);display:grid;align-items:center;overflow:hidden}
 #sverka-proekt .sk-page *{box-sizing:border-box}
 #sverka-proekt .sk-page [hidden]{display:none!important}
@@ -35,8 +36,8 @@
 #sverka-proekt .srscene canvas:active{cursor:grabbing}
 #sverka-proekt .srflag{position:absolute;font:600 14px/1.3 Consolas,monospace;background:white;color:#c52631;pointer-events:none;border-bottom:2px solid var(--rose);padding:0 3px 2px}
 #sverka-proekt .srflag.srplan{color:var(--ink);border-color:var(--blue)}
-#sverka-proekt .srcontrols,#sverka-proekt .srturn{display:flex;align-items:center;gap:8px;justify-content:center}
-#sverka-proekt .srcontrols button{font-size:14px}
+#sverka-proekt .srcontrols,#sverka-proekt .srturn{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;max-width:100%}
+#sverka-proekt .srcontrols button{font-size:14px;white-space:nowrap}
 #sverka-proekt .srcontrols button:hover{color:var(--blue)}
 #sverka-proekt .srcontrols input{accent-color:var(--blue);flex:1;min-width:0;height:44px;cursor:ew-resize}
 #sverka-proekt .srcontrols .srplay,#sverka-proekt .srturn button{width:40px;font-size:19px;flex:none}

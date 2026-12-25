@@ -373,7 +373,7 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
 <a class="sk-key" href="#sverka">Сверить документы</a>
 <a class="sk-key sk-blue" href="#primer">Посмотреть пример</a>
 </div>
-<p class="sk-foot">Сначала — бесплатная диагностика.</p>
+<p class="sk-foot">44-ФЗ и 223-ФЗ · Паспорт закупки — 0 ₽ · Сверка сметы — от 2 900 ₽</p>
 </div>
 <div class="sk-panel" id="primer" hidden>
 <div class="sk-top"><a href="#top">← На главную</a><span>Сверка смет</span></div>
@@ -825,7 +825,11 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
       if (/вручную/.test(rerr.textContent)){
         $('orderNomer').value = nomer; $('nextPaid').hidden = true; $('nextNoSmeta').hidden = true;
         $('orderSubj').value = 'ЗАЯВКА С САЙТА — паспорт не собрался, просит вручную';
-        $('orderStup').value = 'паспорт вручную'; $('orderBtn').textContent = 'Прислать паспорт';
+        $('orderStup').value = 'паспорт вручную'; $('orderBtn').textContent = 'Прислать паспорт — 0 ₽';
+        var hEl = $('orderHint');
+        if (hEl) hEl.textContent = 'Без оплаты. Пришлём бесплатный паспорт закупки на указанный контакт.';
+        var cEl = $('orderForm').querySelector('input[name="Контакт"]');
+        if (cEl) cEl.placeholder = 'Эл. почта или телефон +7... — сюда пришлём бесплатный паспорт';
         $('orderForm').hidden = false; next.hidden = false;
       }
       return;
@@ -884,6 +888,8 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
         $('orderSubj').value = 'ЗАЯВКА С САЙТА — экспресс-проверка сметы';
         $('orderBtn').textContent = 'Перейти к оплате — ' + rub(curExp);
         if (hintEl) hintEl.textContent = 'Перейдёте на защищённую страницу оплаты Т-Банка (карта / СБП), кассовый чек придёт на указанный контакт.';
+        var cExp = $('orderForm').querySelector('input[name="Контакт"]');
+        if (cExp) cExp.placeholder = 'Эл. почта — сюда придёт отчёт и чек (или телефон +7...)';
       } else {
         $('orderStup').value = 'сверка';
         if (upBox) upBox.hidden = false;
@@ -912,5 +918,6 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
   }
 })();
 </script>
+<script src="sito-teaser.js" defer></script>
 </body>
 </html>
