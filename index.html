@@ -371,25 +371,20 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
 <div class="sk-intro"><strong>Сверим чертежи, ведомости и&nbsp;смету.</strong> <span>Покажем расхождения и&nbsp;подготовим вопросы заказчику.</span></div>
 <div class="sk-actions">
 <a class="sk-key" href="#sverka">Сверить документы</a>
-<a class="sk-key sk-blue" href="#primer">Посмотреть пример</a>
+<a class="sk-key sk-blue" href="primer-sad.html">Открыть живой пример (детсад)</a>
 </div>
 <p class="sk-foot">44-ФЗ и 223-ФЗ · Паспорт закупки — 0 ₽ · Сверка сметы — от 2 900 ₽</p>
 </div>
 <div class="sk-panel" id="primer" hidden>
 <div class="sk-top"><a href="#top">← На главную</a><span>Сверка смет</span></div>
 <div class="sk-example">
-<h2>Где второй резервуар?</h2>
-<p>В проекте два резервуара по 500 м³. В смете нашли один.</p>
-<div class="sk-model">
-
-<div class="srscene"><canvas aria-label="Объёмная схема двух резервуаров. Для поворота проведите по модели."></canvas><div class="srflag" aria-live="polite">Нет в смете</div></div>
-<div class="srcontrols"><button class="srplay" aria-label="Показать просвечивание" title="Показать просвечивание"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="M5 2 18 10 5 18Z"/></svg></button><button class="srleft">Проект</button><input type="range" min="0" max="100" value="100" aria-label="Просветить объект слева направо"><button class="srright">Сверка</button>
-<div class="srturn"><button aria-label="Повернуть влево" data-turn="-1">↶</button><button aria-label="Повернуть вправо" data-turn="1">↷</button></div></div>
-
-
+<h2>Живой пример выдачи — детский сад (120 мест, обезличено)</h2>
+<p>Откройте настоящий интерактивный отчёт, который клиент получает после сверки: <b>38 PDF · 3 094 поз. ЛСР · выкопировки из чертежей · фильтры, поиск и готовые формулировки писем заказчику</b>.</p>
+<div class="sk-conclusion"><p><strong>Что внутри примера:</strong><br>Интерактивный Кокпит с фильтрами критичности, встроенными выкопировками спорных узлов и кнопкой копирования вопроса заказчику. Все имена, город и номера изменены; цифры и расхождения подлинные.</p></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:16px">
+<a class="sk-key" href="primer-sad.html">Открыть интерактивный Кокпит →</a>
+<a class="sk-key sk-blue" href="#sverka">Сверить свой объект</a>
 </div>
-<div class="sk-conclusion"><p><strong>Вопрос заказчику до торгов</strong><br>В какой позиции сметы учтён второй резервуар?</p></div>
-<a class="sk-key" href="#sverka">Сверить документы</a>
 </div>
 </div>
 </div>
@@ -475,7 +470,10 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
       <div class="xray" id="xray">
         <div class="xray-head">
           <b>Рентген реальной закупки 2026 года · Водоснабжение (начальная цена 201,3 млн ₽, 456 строк сметы)</b>
-          <a class="btn btn-sm btn-ghost" href="akt-obrazec.pdf" target="_blank" rel="noopener">Открыть весь акт (PDF, 17 стр.)</a>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn btn-sm" href="primer-sad.html">Интерактивный пример (детсад)</a>
+            <a class="btn btn-sm btn-ghost" href="akt-obrazec.pdf" target="_blank" rel="noopener">Акт PDF (17 стр.)</a>
+          </div>
         </div>
         <div class="xray-bars">
           <div class="xcard red">
@@ -520,6 +518,9 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
             <li>Проверка актов КС-2 и документов о приёмке в ЕИС против сметы контракта.</li>
           </ul>
         </div>
+      </div>
+      <div style="margin-top:18px;padding:16px 20px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:14.5px;color:var(--muted)">
+        <strong style="color:var(--ink)">Чем это отличается от обычной ручной сверки:</strong> сплошной машинный проход сотен позиций ЛСР и листов чертежей (включая распознавание немых и перевёрнутых сканов ТУ/ПЗ), бесплатная проверка читаемости за 15–30 секунд до оплаты и готовый пакет на руки — интерактивный Кокпит, PDF с выкопировками, 6-листовый Excel и черновик письма заказчику.
       </div>
     </div>
   </section>
@@ -583,7 +584,7 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
           <div style="font-size:13px;color:var(--muted)">Объём работ из проекта без оплаты в смете:</div>
           <div class="num-big" id="d3Out">8,40 млн ₽</div>
           <p id="d3Txt" style="font-size:14px;color:var(--muted);margin-bottom:14px"></p>
-          <a class="btn" href="#radarForm" style="width:100%">Прислать 19 цифр своего лота</a>
+          <a class="btn" href="#radarForm" style="width:100%">Проверить свой лот по номеру ЕИС</a>
         </div>
       </div>
     </div>
@@ -635,8 +636,8 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
             <div class="sprice">от 9 900 ₽</div>
             <div class="sterm">До 50 млн ₽ — 9 900 ₽ · 50–100 млн ₽ — 14 900 ₽</div>
             <ul>
-              <li>Сопоставление читаемых таблиц проекта, ведомостей и смет в PDF и Excel.</li>
-              <li>Таблица расхождений со ссылками на листы и строки плюс перечень вопросов заказчику.</li>
+              <li>Сопоставление читаемых таблиц проекта, ведомостей и смет в PDF, Excel (.xlsx) и ГРАНД-Смета (.gsfx).</li>
+              <li><b>На руки:</b> интерактивный Кокпит с выкопировками, PDF-отчёт, 6-листовый реестр Excel и черновик письма заказчику (.docx).</li>
               <li>ИП, публичная оферта, счёт без НДС (УСН), −20 % со второго объекта.</li>
             </ul>
           </div>
@@ -670,7 +671,7 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
             <div class="ловушка" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Не заполняйте это поле<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
             <div class="radar-grid radar-grid-2" style="margin-bottom:8px">
               <input type="text" name="Закупка" placeholder="Номер закупки или ссылка из ЕИС (если есть)">
-              <input type="text" name="Контакт" required placeholder="Эл. почта или телефон (WhatsApp / Telegram)">
+              <input type="text" name="Контакт" required placeholder="Почта или телефон (WA / TG)">
             </div>
             <div class="radar-grid radar-grid-2">
               <input type="text" name="Комментарий" placeholder="Коротко: объём / сканы / срок">
@@ -700,7 +701,7 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
       </details>
       <details>
         <summary>Какие форматы смет вы принимаете?</summary>
-        <p>Читаем сметы в Excel (.xlsx, .xls), Word и PDF, а также PDF-комплекты проектной документации.</p>
+        <p>Принимаем чертежи и спецификации в PDF, сметы и ведомости в Excel (.xlsx) или ГРАНД-Смета (.gsfx), а также контракт и задание в Word (.docx).</p>
       </details>
     </div>
   </section>
