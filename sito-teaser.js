@@ -21,22 +21,22 @@
     var tariff = t.tariff || { price_rub: 9900, label: 'Полная сверка объекта' };
     var rows = buckets.length
       ? buckets.map(function (b) {
-          return '<div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #e2e6ec">'
+          return '<div class="sito-teaser-row">'
             + '<span>' + esc(b.label) + '</span>'
-            + '<strong style="background:#fff4e5;color:#9a3412;border-radius:999px;padding:2px 10px">' + esc(b.count) + '</strong>'
+            + '<strong class="sito-teaser-badge">' + esc(b.count) + '</strong>'
             + '</div>';
         }).join('')
-      : '<div style="padding:8px 0">Грубых машинных расхождений на первом экране не найдено.</div>';
+      : '<div class="sito-teaser-row"><span>Грубых машинных расхождений на первом экране не найдено.</span></div>';
 
     el.innerHTML =
-      '<div style="border:1px solid #e2e6ec;border-radius:12px;padding:16px;background:#fff;margin-top:12px">'
-      + '<div style="font-size:13px;color:#5b6472;margin-bottom:4px">Предварительная сводка · закупка ' + esc(zakupka || '—') + '</div>'
-      + '<div style="font-size:18px;font-weight:700;margin-bottom:10px">Найдено сигналов для проверки: ' + esc(t.total_signals || 0) + '</div>'
+      '<div class="sito-teaser-card">'
+      + '<div class="sito-teaser-meta">Предварительная сводка · закупка ' + esc(zakupka || '—') + '</div>'
+      + '<div class="sito-teaser-title">Найдено сигналов для проверки: ' + esc(t.total_signals || 0) + '</div>'
       + rows
-      + '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:12px">'
-      + '<div><strong>' + formatRub(tariff.price_rub) + ' ₽</strong> <span style="font-size:13px;color:#5b6472">' + esc(tariff.label) + ' · без созвонов</span></div>'
+      + '<div class="sito-teaser-foot">'
+      + '<div><strong class="mono">' + formatRub(tariff.price_rub) + ' ₽</strong> <span style="font-size:13px;color:var(--muted)">' + esc(tariff.label) + ' · без созвонов</span></div>'
       + '</div>'
-      + '<div style="font-size:12px;color:#5b6472;margin-top:8px">Сигналы предварительной сводки — повод для инженерной сверки, не обещание доплат.</div>'
+      + '<div class="sito-teaser-note">Сигналы предварительной сводки — повод для инженерной сверки, не обещание доплат.</div>'
       + '</div>';
   }
 
