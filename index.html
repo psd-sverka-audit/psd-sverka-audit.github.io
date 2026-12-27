@@ -56,6 +56,19 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
   .pasport-faq details{border:1px solid rgba(17,24,39,.12);border-radius:10px;padding:9px 12px;margin-bottom:8px;background:#fff}
   .pasport-faq summary{cursor:pointer;font-weight:600;font-size:14px;line-height:1.35}
   .pasport-faq details p{margin:8px 0 0;font-size:13.5px;line-height:1.45;color:#374151}
+  .eispull-box{border:1px solid rgba(17,24,39,.14);border-radius:12px;padding:16px;background:#f8fafc;margin:0 0 16px}
+  .eispull-prices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;font-size:13.5px;line-height:1.35}
+  .eispull-prices>div{background:#fff;border:1px solid rgba(17,24,39,.1);border-radius:8px;padding:9px 11px}
+  .eispull-desc{margin:0 0 10px;font-size:13.5px;line-height:1.45;color:#1f2937}
+  .eispull-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+  .eispull-row input{flex:1 1 240px;padding:10px 12px;border:1px solid rgba(17,24,39,.2);border-radius:8px;font-size:14px}
+  .eispull-status{margin-top:10px;font-size:13.5px;color:#374151;font-weight:500}
+  .eispull-card{margin-top:12px;padding:12px 14px;border-radius:10px;background:#fff;border:1px solid rgba(17,24,39,.15)}
+  .eispull-card.full{border-color:#16a34a;background:#f0fdf4}
+  .eispull-card p{margin:0 0 8px;font-size:14px;line-height:1.4}
+  .eispull-card .eispull-note{font-size:13px;color:#4b5563;margin:6px 0 0}
+  .eispull-alt{margin:10px 0 0;font-size:13px;color:#4b5563}
+  @media (max-width:640px){.eispull-prices{grid-template-columns:1fr}}
 </style>
 </head>
 <body id="top" class="has-m-sticky">
@@ -188,9 +201,23 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
       <article class="pasport" id="resBody" hidden></article>
       <div class="next" id="resNext" hidden>
         <h3>Что дальше по этой закупке</h3>
+        <div class="eispull-box" id="eisPullBox">
+          <div class="eispull-prices">
+            <div><b>Проверка только сметы — 2 900 ₽</b><br>Арифметика, единицы, повторы, работа без материала</div>
+            <div><b>Полная сверка с проектом — от 9 900 ₽</b><br>Смета против чертежей и дефектной ведомости · 5 файлов</div>
+          </div>
+          <p class="eispull-desc">Загружать ничего не нужно: мы сами скачаем и проверим весь пакет из ЕИС (включая архивы проекта). <b>Оплата — только после бесплатной сводки</b>, когда подтвердим, что файлы читаются.</p>
+          <div class="eispull-row">
+            <input type="email" id="eisPullEmail" placeholder="Эл. почта — пришлём ссылку на сводку (необязательно)">
+            <button type="button" class="btn" id="eisPullBtn">Проверить документы из ЕИС — 0 ₽</button>
+          </div>
+          <div class="eispull-status" id="eisPullStatus" hidden></div>
+          <div class="eispull-result" id="eisPullResult" hidden></div>
+          <p class="eispull-alt">У вас свежие файлы не из ЕИС? <a href="https://app.sverka-smet.ru/proverka">Загрузить в кабинет проверки →</a></p>
+        </div>
         <div class="next-grid" id="nextPaid">
-          <label class="nopt"><input type="radio" name="stup" value="экспресс" checked><span><b id="optExpTitle">Экспресс-проверка сметы из ЕИС — 2 900 ₽</b><br>Арифметика, единицы, повторы, работа без материала по всей смете из ЕИС. До 1 рабочего дня после оплаты. Если нужна сверка 1 раздела с вашим чертежом PDF — загрузите файлы в веб-кабинете.</span></label>
-          <label class="nopt"><input type="radio" name="stup" value="сверка"><span><b id="optSvTitle">Сверка объекта с проектом — 9 900 ₽ (до 50 млн) · 14 900 ₽ (до 100 млн) · свыше 100 млн по заявке</b><br><span id="optSvDesc">Сверка читаемых таблиц PDF и Excel с вопросами заказчику. Оплата — только после загрузки ваших чертежей и бесплатного показа сводки с 1 находкой на чертеже.</span></span></label>
+          <label class="nopt"><input type="radio" name="stup" value="экспресс" checked><span><b id="optExpTitle">Проверка только сметы — 2 900 ₽</b><br>Арифметика, единицы, повторы, работа без материала по всей смете из ЕИС. До 1 рабочего дня после оплаты.</span></label>
+          <label class="nopt"><input type="radio" name="stup" value="сверка"><span><b id="optSvTitle">Полная сверка с проектом — 9 900 ₽ (до 50 млн) · 14 900 ₽ (до 100 млн)</b><br><span id="optSvDesc">Смета против читаемых чертежей PDF и дефектной ведомости с вопросами заказчику. Оплата — только после бесплатного показа сводки с 1 примером.</span></span></label>
         </div>
         <div id="uploadStepBox" class="upload-callout" hidden>
           <p><b>В ЕИС часто нет рабочих чертежей.</b> Загрузите PDF раздела и смету — обычно за 15–90 секунд бесплатно проверим читаемость и покажем сводку до оплаты (по читаемой спецификации — с 1 найденным расхождением на чертеже).</p>
@@ -209,7 +236,7 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
           </details>
           <details>
             <summary>Что я получу после оплаты и когда оплачивать?</summary>
-            <p>Экспресс-проверка сметы (2 900 ₽) — разбор арифметики, единиц, повторов и работ без материалов. Полная сверка объекта с проектом (от 9 900 ₽) — оплата только после бесплатной проверки читаемости файлов и показа сводки.</p>
+            <p><b>Проверка только сметы (2 900 ₽)</b> — разбор арифметики, единиц, повторов и работ без материалов. <b>Полная сверка с проектом (от 9 900 ₽)</b> — оплата только после бесплатной проверки читаемости файлов и показа сводки.</p>
           </details>
           <details>
             <summary>Как получить чек и закрывающие документы?</summary>
@@ -1137,22 +1164,26 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
       curExp = d.цена_экспресс || 2900;
       curTarif = d.тариф_сверки || null;
       var expT = $('optExpTitle'), svT = $('optSvTitle'), svD = $('optSvDesc');
-      if (expT) expT.textContent = 'Экспресс-проверка сметы из ЕИС — ' + rub(curExp);
+      if (expT) expT.textContent = 'Проверка только сметы — ' + rub(curExp);
       if (svT && svD){
         if (curTarif === 9900){
-          svT.textContent = 'Сверка объекта с проектом — ' + rub(9900) + ' (контракт до 50 млн ₽)';
-          svD.textContent = 'Сначала загрузите читаемые чертежи PDF и смету Excel: бесплатно покажем сводку и 1 находку на чертеже, оплата — после проверки файлов.';
+          svT.textContent = 'Полная сверка с проектом — ' + rub(9900) + ' (контракт до 50 млн ₽)';
+          svD.textContent = 'Сначала проверим файлы бесплатно и покажем сводку с 1 примером. Оплата открывается только после подтверждения читаемости.';
         } else if (curTarif === 14900){
-          svT.textContent = 'Сверка объекта с проектом — ' + rub(14900) + ' (контракт 50–100 млн ₽)';
-          svD.textContent = 'Сначала загрузите читаемые чертежи PDF и смету Excel: бесплатно покажем сводку и 1 находку на чертеже, оплата — после проверки файлов.';
+          svT.textContent = 'Полная сверка с проектом — ' + rub(14900) + ' (контракт 50–100 млн ₽)';
+          svD.textContent = 'Сначала проверим файлы бесплатно и покажем сводку с 1 примером. Оплата открывается только после подтверждения читаемости.';
         } else {
-          svT.textContent = 'Сверка объекта с проектом — по заявке (расчёт за 1 рабочий день)';
+          svT.textContent = 'Полная сверка с проектом — по заявке (расчёт за 1 рабочий день)';
           svD.textContent = 'Контракт свыше 100 млн ₽ или цена не указана в карточке: оцениваем документы и отвечаем со стоимостью и сроком в течение рабочего дня до оплаты.';
         }
       }
       var est = d.смета_есть !== false;
       if (est) document.querySelector('input[name="stup"]:checked').dispatchEvent(new Event('change'));
-      $('nextPaid').hidden = !est; $('orderForm').hidden = !est; $('nextNoSmeta').hidden = est;
+      $('nextPaid').hidden = !est; $('orderForm').hidden = !est; $('nextNoSmeta').hidden = true;
+      var epStatus = $('eisPullStatus'), epRes = $('eisPullResult'), epBtn = $('eisPullBtn');
+      if (epStatus) { epStatus.hidden = true; epStatus.textContent = ''; }
+      if (epRes) { epRes.hidden = true; epRes.innerHTML = ''; }
+      if (epBtn) { epBtn.disabled = false; epBtn.textContent = 'Проверить документы из ЕИС — 0 ₽'; }
       next.hidden = false;
       goal('pasport_gotov');
       return;
@@ -1245,6 +1276,118 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
       }
     });
   });
+
+  var epBtn = $('eisPullBtn'), epEmail = $('eisPullEmail'), epStatus = $('eisPullStatus'), epRes = $('eisPullResult');
+  var epTimer = null;
+  function epStop(){ if (epTimer){ clearTimeout(epTimer); epTimer = null; } }
+  function epRenderResult(res){
+    if (!epRes) return;
+    epRes.innerHTML = '';
+    var outcome = res.outcome || 'error';
+    var box = document.createElement('div');
+    box.className = 'eispull-card ' + outcome;
+    var p = document.createElement('p');
+    p.textContent = res.message || res.error || 'Готово.';
+    box.appendChild(p);
+    if (res.email_sent){
+      var em = document.createElement('p');
+      em.className = 'eispull-note';
+      em.textContent = 'Ссылку также отправили на указанную почту.';
+      box.appendChild(em);
+    }
+    if (outcome === 'full' && res.view_url){
+      var a = document.createElement('a');
+      a.className = 'btn';
+      a.href = res.view_url;
+      a.textContent = 'Открыть бесплатную сводку и 1 пример →';
+      box.appendChild(a);
+    } else if (outcome === 'estimate_only'){
+      var a2 = document.createElement('a');
+      a2.className = 'btn';
+      a2.href = 'https://app.sverka-smet.ru/proverka';
+      a2.textContent = 'Догрузить чертежи в кабинет проверки →';
+      box.appendChild(a2);
+      var note2 = document.createElement('p');
+      note2.className = 'eispull-note';
+      note2.textContent = 'Или выберите «Проверка только сметы — 2 900 ₽» ниже, если она доступна.';
+      box.appendChild(note2);
+    } else if (outcome === 'no_lsr' || outcome === 'too_large' || outcome === 'error'){
+      var a3 = document.createElement('a');
+      a3.className = 'btn btn-sec';
+      a3.href = 'https://app.sverka-smet.ru/proverka';
+      a3.textContent = 'Загрузить файлы в кабинет проверки →';
+      box.appendChild(a3);
+    }
+    epRes.appendChild(box);
+    epRes.hidden = false;
+  }
+  function epPoll(jobId, startedAt){
+    if (Date.now() - startedAt > 12 * 60 * 1000){
+      epStop();
+      if (epBtn) epBtn.disabled = false;
+      if (epStatus) epStatus.textContent = 'Проверка заняла больше обычного. Если указывали почту — ссылка придёт туда.';
+      return;
+    }
+    fetch('https://app.sverka-smet.ru/api/from_eis/' + jobId, {cache:'no-store'})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (d.status === 'done'){
+          epStop();
+          if (epStatus) epStatus.hidden = true;
+          if (epBtn){ epBtn.disabled = false; epBtn.textContent = 'Проверить документы из ЕИС — 0 ₽'; }
+          epRenderResult(d.result || {});
+          return;
+        }
+        if (d.status === 'error'){
+          epStop();
+          if (epStatus) epStatus.hidden = true;
+          if (epBtn){ epBtn.disabled = false; epBtn.textContent = 'Проверить документы из ЕИС — 0 ₽'; }
+          epRenderResult({outcome:'error', error: d.error || 'Не удалось проверить документы.'});
+          return;
+        }
+        var sec = Math.round((Date.now() - startedAt) / 1000);
+        if (epStatus){
+          epStatus.hidden = false;
+          epStatus.textContent = sec < 30 ? 'Забираем полный пакет и архивы проекта из ЕИС…'
+            : sec < 90 ? 'Распаковываем архивы и проверяем читаемость смет и чертежей…'
+            : 'Собираем бесплатную сводку и пример расхождения…';
+        }
+        epTimer = setTimeout(function(){ epPoll(jobId, startedAt); }, 4000);
+      })
+      .catch(function(){ epTimer = setTimeout(function(){ epPoll(jobId, startedAt); }, 6000); });
+  }
+  if (epBtn){
+    epBtn.addEventListener('click', function(){
+      var nom = window.__sitoPasportNomer || '';
+      if (!nom) return;
+      var emailVal = epEmail ? epEmail.value.trim() : '';
+      epStop();
+      epBtn.disabled = true;
+      epBtn.textContent = 'Проверяем пакет…';
+      if (epRes){ epRes.hidden = true; epRes.innerHTML = ''; }
+      if (epStatus){ epStatus.hidden = false; epStatus.textContent = 'Ставим задачу в очередь…'; }
+      fetch('https://app.sverka-smet.ru/api/from_eis', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({nomer: nom, email: emailVal})
+      })
+        .then(function(r){ return r.json().then(function(j){ return {ok: r.ok, j: j}; }); })
+        .then(function(res){
+          if (!res.ok || !res.j.job_id){
+            epBtn.disabled = false; epBtn.textContent = 'Проверить документы из ЕИС — 0 ₽';
+            if (epStatus) epStatus.hidden = true;
+            epRenderResult({outcome:'error', error: (res.j && res.j.error) || 'Не удалось запустить проверку.'});
+            return;
+          }
+          epPoll(res.j.job_id, Date.now());
+        })
+        .catch(function(){
+          epBtn.disabled = false; epBtn.textContent = 'Проверить документы из ЕИС — 0 ₽';
+          if (epStatus) epStatus.hidden = true;
+          epRenderResult({outcome:'error', error:'Сервер временно не ответил. Попробуйте через минуту.'});
+        });
+    });
+  }
 
   var pdfBtn = $('pasportPdfBtn'), copyBtn = $('pasportCopyBtn');
   if (copyBtn){
