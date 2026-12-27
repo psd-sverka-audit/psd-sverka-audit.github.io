@@ -48,6 +48,15 @@ var s=f.querySelector('[name=_subject]');var n=(s&&/ЧЕК-ЛИСТ/i.test(s.val
 e.preventDefault();f.dataset.sent='1';var done=false;function go(){if(!done){done=true;f.submit();}}
 try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</script>
 <!-- /Yandex.Metrika counter -->
+<style>
+  .pasport-actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+  .pasport-actions .btn{padding:8px 14px;font-size:13.5px}
+  .pasport-faq{margin-top:18px;padding-top:14px;border-top:1px solid rgba(17,24,39,.12)}
+  .pasport-faq h4{margin:0 0 10px;font-size:15px}
+  .pasport-faq details{border:1px solid rgba(17,24,39,.12);border-radius:10px;padding:9px 12px;margin-bottom:8px;background:#fff}
+  .pasport-faq summary{cursor:pointer;font-weight:600;font-size:14px;line-height:1.35}
+  .pasport-faq details p{margin:8px 0 0;font-size:13.5px;line-height:1.45;color:#374151}
+</style>
 </head>
 <body id="top" class="has-m-sticky">
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -172,6 +181,10 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
         <div><b id="resStage">Скачиваем документацию из ЕИС…</b><br><small id="resHint">Обычно 1–3 минуты. Страницу можно не обновлять.</small></div>
       </div>
       <div class="res-err" id="resErr" hidden></div>
+      <div class="pasport-actions" id="pasportActions" hidden>
+        <button type="button" class="btn btn-sec" id="pasportPdfBtn">Скачать PDF</button>
+        <button type="button" class="btn btn-sec" id="pasportCopyBtn">Скопировать текст</button>
+      </div>
       <article class="pasport" id="resBody" hidden></article>
       <div class="next" id="resNext" hidden>
         <h3>Что дальше по этой закупке</h3>
@@ -183,7 +196,26 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
           <p><b>В ЕИС часто нет рабочих чертежей.</b> Загрузите PDF раздела и смету — обычно за 15–90 секунд бесплатно проверим читаемость и покажем сводку до оплаты (по читаемой спецификации — с 1 найденным расхождением на чертеже).</p>
           <a class="btn" id="goProverkaBtn" href="https://app.sverka-smet.ru/proverka">Загрузить чертежи и смету для сверки →</a>
         </div>
-        <p class="next-nosmeta" id="nextNoSmeta" hidden>В пакете этой закупки не нашлось сметы, которую можно разобрать, поэтому платную проверку по ней мы не предлагаем. Если смета у вас есть отдельно — загрузите её в <a href="https://app.sverka-smet.ru/proverka">кабинет проверки</a> или напишите нам.</p>
+        <p class="next-nosmeta" id="nextNoSmeta" hidden>В открытых файлах этой закупки локальная смета не прикреплена отдельным файлом — если она есть у вас отдельно или внутри архива проекта, загрузите файлы в <a href="https://app.sverka-smet.ru/proverka">кабинет проверки</a>.</p>
+        <div class="pasport-faq" id="pasportFaq">
+          <h4>Частые вопросы</h4>
+          <details>
+            <summary>Где взять локальную смету (ЛСР), если в открытых файлах её нет?</summary>
+            <p>Обычно ЛСР лежит внутри архива «Проектная документация» (.rar / .zip) в карточке закупки ЕИС либо в разделе «Смета на строительство / капремонт». Скачайте архив, распакуйте и загрузите ЛСР в кабинет проверки.</p>
+          </details>
+          <details>
+            <summary>Подойдут ли файлы ГРАНД-Смета (.gsfx) или PDF вместо Excel?</summary>
+            <p>Да. Кабинет проверки принимает Excel (.xlsx / .xls), ГРАНД-Смета (.gsfx) и PDF (в том числе читаемые чертежи и спецификации). Если документ отсканирован — система предупредит об этом до оплаты.</p>
+          </details>
+          <details>
+            <summary>Что я получу после оплаты и когда оплачивать?</summary>
+            <p>Экспресс-проверка сметы (2 900 ₽) — разбор арифметики, единиц, повторов и работ без материалов. Полная сверка объекта с проектом (от 9 900 ₽) — оплата только после бесплатной проверки читаемости файлов и показа сводки.</p>
+          </details>
+          <details>
+            <summary>Как получить чек и закрывающие документы?</summary>
+            <p>Оплата проходит через защищённую страницу Т-Банка (карта или СБП). Кассовый чек автоматически приходит на указанную почту сразу после оплаты.</p>
+          </details>
+        </div>
         <form id="orderForm" action="https://app.sverka-smet.ru/zayavka" method="POST">
           <input type="hidden" name="_subject" id="orderSubj" value="ЗАЯВКА С САЙТА — экспресс-проверка сметы">
           <input type="hidden" name="_next" value="https://sverka-smet.ru/spasibo.html">
@@ -1096,7 +1128,11 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
   function pokazat(d, nomer){
     if (d.статус === 'готово'){
       stop(); wait.hidden = true;
-      risovat((d.части && d.части[0]) || '');
+      var rawText = (d.части && d.части[0]) || '';
+      window.__sitoPasportText = rawText;
+      window.__sitoPasportNomer = nomer;
+      risovat(rawText);
+      var act = $('pasportActions'); if (act) act.hidden = false;
       $('orderNomer').value = nomer;
       curExp = d.цена_экспресс || 2900;
       curTarif = d.тариф_сверки || null;
@@ -1167,6 +1203,7 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
     }
     stop(); btn.disabled = true;
     res.hidden = false; wait.hidden = false; rerr.hidden = true; body.hidden = true; next.hidden = true;
+    var actHide = $('pasportActions'); if (actHide) actHide.hidden = true;
     stage.textContent = 'Скачиваем документацию из ЕИС…';
     started = Date.now(); goal('pasport_zapros');
     res.scrollIntoView({behavior:'smooth', block:'start'});
@@ -1208,6 +1245,51 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
       }
     });
   });
+
+  var pdfBtn = $('pasportPdfBtn'), copyBtn = $('pasportCopyBtn');
+  if (copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var txt = window.__sitoPasportText || (body ? body.innerText : '');
+      if (!txt) return;
+      var done = function(){
+        var old = copyBtn.textContent;
+        copyBtn.textContent = 'Скопировано ✓';
+        setTimeout(function(){ copyBtn.textContent = old; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done).catch(function(){});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+  if (pdfBtn){
+    pdfBtn.addEventListener('click', function(){
+      if (!body || body.hidden) return;
+      var nom = window.__sitoPasportNomer || '';
+      var w = window.open('', '_blank', 'width=860,height=900');
+      if (!w) { window.print(); return; }
+      var dt = new Date().toLocaleDateString('ru-RU');
+      var html = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Паспорт лота ' + nom + ' — Сито</title>'
+        + '<style>body{font:13.5px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#111;margin:28px 34px;max-width:760px}'
+        + '.hdr{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:18px}'
+        + '.hdr b{font-size:15px;letter-spacing:.02em}.hdr span{font-size:12px;color:#555}'
+        + 'h3{font-size:18px;margin:0 0 10px}h4{font-size:14px;margin:16px 0 6px;border-bottom:1px solid #e5e5e5;padding-bottom:3px}'
+        + 'p{margin:6px 0}p.lead{background:#f5f6f8;padding:10px 12px;border-left:3px solid #111;margin:10px 0}'
+        + 'ul{margin:6px 0 10px 18px;padding:0}li{margin:3px 0}'
+        + '.ftr{margin-top:22px;padding-top:8px;border-top:1px solid #ddd;font-size:11px;color:#666}'
+        + '@media print{@page{margin:14mm}}</style></head><body>'
+        + '<div class="hdr"><b>СИТО · sverka-smet.ru</b><span>Закупка № ' + nom + ' · ' + dt + '</span></div>'
+        + body.innerHTML
+        + '<div class="ftr">Сформировано автоматически на sverka-smet.ru по открытым данным ЕИС и проекту контракта.</div>'
+        + '</body></html>';
+      w.document.open(); w.document.write(html); w.document.close();
+      w.focus(); setTimeout(function(){ w.print(); }, 250);
+    });
+  }
 
   var openExp = $('openExpertBtn'), expBox = $('expertBox');
   if (openExp && expBox){
