@@ -180,7 +180,7 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
           <label class="nopt"><input type="radio" name="stup" value="сверка"><span><b id="optSvTitle">Сверка объекта с проектом — 9 900 ₽ (до 50 млн) · 14 900 ₽ (до 100 млн) · свыше 100 млн по заявке</b><br><span id="optSvDesc">Сверка читаемых таблиц PDF и Excel с вопросами заказчику. Оплата — только после загрузки ваших чертежей и бесплатного показа сводки с 1 находкой на чертеже.</span></span></label>
         </div>
         <div id="uploadStepBox" class="upload-callout" hidden>
-          <p><b>В ЕИС часто нет рабочих чертежей.</b> Загрузите PDF проекта и смету — за 30 секунд бесплатно покажем сводку и 1 находку на чертеже до оплаты.</p>
+          <p><b>В ЕИС часто нет рабочих чертежей.</b> Загрузите PDF раздела и смету — обычно за 15–90 секунд бесплатно проверим читаемость и покажем сводку до оплаты (по читаемой спецификации — с 1 найденным расхождением на чертеже).</p>
           <a class="btn" id="goProverkaBtn" href="https://app.sverka-smet.ru/proverka">Загрузить чертежи и смету для сверки →</a>
         </div>
         <p class="next-nosmeta" id="nextNoSmeta" hidden>В пакете этой закупки не нашлось сметы, которую можно разобрать, поэтому платную проверку по ней мы не предлагаем. Если смета у вас есть отдельно — загрузите её в <a href="https://app.sverka-smet.ru/proverka">кабинет проверки</a> или напишите нам.</p>
@@ -211,7 +211,7 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
           <div class="eyebrow">Цифры вместо догадок</div>
           <h2>Сверка до торгов и на исполнении</h2>
         </div>
-        <p>Сверяем каждую строку сметы с проектом, ведомостями и приложениями — включая отсканированные техусловия и пояснительную записку.</p>
+        <p>Сверяем каждую строку сметы с проектом, ведомостями и пояснительной запиской. Читаемые таблицы PDF — сразу в кабинете; сканы без текстового слоя — по заявке.</p>
       </div>
       <div class="val-grid">
         <div class="vcard dark">
@@ -232,17 +232,17 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
         </div>
         <div class="vcard dark">
           <div>
-            <div class="vnum">15–30 с</div>
+            <div class="vnum">15–90 с</div>
             <h3>до первой сводки</h3>
-            <p>Бросьте файлы в кабинет — покажем число расхождений и первую находку до оплаты.</p>
+            <p>Загрузите пару «PDF раздела + смета» — проверим читаемость и покажем сводку до оплаты.</p>
           </div>
           <div class="v-mini"><span>Первая находка</span><strong>БЕСПЛАТНО</strong></div>
         </div>
         <div class="vcard white">
           <div>
-            <div class="vnum">4 файла</div>
+            <div class="vnum">5 файлов</div>
             <h3>готовый пакет на руки</h3>
-            <p>Интерактивный отчёт, PDF с выкопировками, 6-листовый Excel и черновик письма.</p>
+            <p>Сразу в кабинете: интерактивный отчёт HTML, PDF, реестр Excel, ведомость вопросов (.xlsx) и выкопировки. Письмо (.docx) — сразу для типовых объектов и после быстрой инженерной визы для крупных/сложных (≥ 50 млн ₽).</p>
           </div>
           <div class="v-mini"><span>Форматы</span><span class="v-files"><i style="background:#141413;color:#faf9f6">HTML</i><i style="background:#141413;color:#faf9f6">PDF</i><i style="background:#141413;color:#faf9f6">XLSX</i><i style="background:#c94125;color:#fff">DOCX</i></span></div>
         </div>
@@ -372,7 +372,7 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
             <circle cx="143" cy="26" r="3" fill="#fff"/>
           </svg>
           <h3>Пакет на руки</h3>
-          <p>Интерактивный отчёт, PDF, реестр Excel (6 листов) и письмо заказчику.</p>
+          <p>Интерактивный отчёт, PDF и письмо заказчику (.docx); в полной проверке — также реестр Excel (6 листов).</p>
         </div>
       </div>
     </div>
@@ -399,12 +399,12 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
             <button class="s-tab" type="button" data-doc="pdf" role="tab" aria-selected="false">
               <div class="s-tab-head"><span>02 · Отчёт А4</span><span>PDF</span></div>
               <b>Для руководителя</b>
-              <span class="s-sub">Выжимка и фрагменты чертежей с киноварной разметкой</span>
+              <span class="s-sub">Выжимка и фрагменты чертежей с красной разметкой спорных мест</span>
             </button>
             <button class="s-tab" type="button" data-doc="xlsx" role="tab" aria-selected="false">
               <div class="s-tab-head"><span>03 · Реестр</span><span>XLSX</span></div>
               <b>6 листов с формулами</b>
-              <span class="s-sub">Смета ↔ ПД ↔ цены для сметчика и технадзора</span>
+              <span class="s-sub">Для полной проверки объекта · смета ↔ ПД ↔ цены</span>
             </button>
             <button class="s-tab" type="button" data-doc="docx" role="tab" aria-selected="false">
               <div class="s-tab-head"><span>04 · Письмо</span><span>DOCX</span></div>
@@ -737,8 +737,8 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
             <div class="sprice">от 9 900 ₽</div>
             <div class="sterm">До 50 млн — 9 900 ₽ · 50–100 млн — 14 900 ₽</div>
             <ul>
-              <li>Сопоставление читаемых таблиц PDF, Excel (.xlsx) и ГРАНД-Смета (.gsfx).</li>
-              <li><b>На руки:</b> интерактивный отчёт с выкопировками, PDF, 6-листовый Excel и письмо (.docx).</li>
+              <li>Сопоставление читаемых таблиц PDF, Excel (.xlsx) и ГРАНД-Смета (.gsfx) по разделам.</li>
+              <li><b>На руки в кабинете:</b> интерактивный отчёт с выкопировками, PDF и письмо (.docx).</li>
               <li>ИП, оферта, счёт без НДС (УСН), −20 % со второго объекта.</li>
             </ul>
           </div>
@@ -748,13 +748,13 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
         <div class="scard">
           <div>
             <div class="eyebrow">Свыше 100 млн и сканы</div>
-            <h3>Полная сверка объекта</h3>
+            <h3>Пакет 6 · Углублённая сверка</h3>
             <div class="sprice">По заявке</div>
-            <div class="sterm">Расчёт за 1 рабочий день</div>
+            <div class="sterm">Ведущий инженер ПТО · ручная верификация · 1 рабочий день</div>
             <ul>
               <li>Контракты свыше 100 млн ₽ и комплекты со сканами без текстового слоя.</li>
-              <li>Проверка всех разделов, сводка руководителю, реестр и вопросы заказчику.</li>
-              <li>Сначала оцениваем документы — потом называем точную цену.</li>
+              <li>Проверка всех разделов, реестр Excel, ведомость вопросов и чистовое письмо с инженерной визой.</li>
+              <li>Сначала оцениваем документы — потом называем точную цену (автооплата отключена).</li>
             </ul>
           </div>
           <a class="btn btn-ghost" href="#expertBox" id="openExpertBtn">Оставить заявку</a>
