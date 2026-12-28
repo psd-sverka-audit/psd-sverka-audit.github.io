@@ -236,7 +236,7 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
           </div>
           <div class="radar-sub">
             <label><input type="checkbox" name="Согласие" value="да" required> Согласие с <a href="politika.html" target="_blank">политикой обработки данных</a></label>
-            <span id="orderHint">Перейдёте на защищённую страницу оплаты Т-Банка (карта / СБП), кассовый чек придёт на указанный контакт.</span>
+            <span id="orderHint">Откроется защищённая страница оплаты (карта любого банка или СБП), кассовый чек придёт на указанный контакт.</span>
           </div>
         </form>
       </div>
@@ -1236,7 +1236,7 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
         $('orderStup').value = 'экспресс';
         $('orderSubj').value = 'ЗАЯВКА С САЙТА — экспресс-проверка сметы';
         $('orderBtn').textContent = 'Перейти к оплате — ' + rub(curExp);
-        if (hintEl) hintEl.textContent = 'Перейдёте на защищённую страницу оплаты Т-Банка (карта / СБП), кассовый чек придёт на указанный контакт.';
+        if (hintEl) hintEl.textContent = 'Откроется защищённая страница оплаты (карта любого банка или СБП), кассовый чек придёт на указанный контакт.';
         var cExp = $('orderForm').querySelector('input[name="Контакт"]');
         if (cExp) cExp.placeholder = 'Эл. почта — сюда придёт отчёт и чек (или телефон +7...)';
       } else {
