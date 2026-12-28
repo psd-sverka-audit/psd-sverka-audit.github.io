@@ -127,11 +127,11 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
       </div>
 
       <div class="hero-footnote">
-        <span>без звонков</span>
+        <span><b>Разбор сметы — 2&nbsp;900&nbsp;₽</b></span>
         <span>·</span>
-        <span>0 ₽ до первой находки</span>
+        <span><b>Полная сверка — от&nbsp;9&nbsp;900&nbsp;₽</b></span>
         <span>·</span>
-        <span>сверка — от 2 900 ₽</span>
+        <span>0&nbsp;₽ до первой сводки</span>
       </div>
     </div>
   </div>
@@ -203,7 +203,7 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
         <h3>Что дальше по этой закупке</h3>
         <div class="eispull-box" id="eisPullBox">
           <div class="eispull-prices">
-            <div><b>Проверка только сметы — 2 900 ₽</b><br>Арифметика, единицы, повторы, работа без материала</div>
+            <div><b>Разбор сметы — 2&nbsp;900&nbsp;₽</b><br>Арифметика, единицы, повторы, работа без материала</div>
             <div><b>Полная сверка с проектом — от 9 900 ₽</b><br>Смета против чертежей и дефектной ведомости · 5 файлов</div>
           </div>
           <p class="eispull-desc">Загружать ничего не нужно: мы сами скачаем и проверим весь пакет из ЕИС (включая архивы проекта). <b>Оплата — только после бесплатной сводки</b>, когда подтвердим, что файлы читаются.</p>
@@ -216,7 +216,7 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
           <p class="eispull-alt">У вас свежие файлы не из ЕИС? <a href="https://app.sverka-smet.ru/proverka">Загрузить в кабинет проверки →</a></p>
         </div>
         <div class="next-grid" id="nextPaid">
-          <label class="nopt"><input type="radio" name="stup" value="экспресс" checked><span><b id="optExpTitle">Проверка только сметы — 2 900 ₽</b><br>Арифметика, единицы, повторы, работа без материала по всей смете из ЕИС. До 1 рабочего дня после оплаты.</span></label>
+          <label class="nopt"><input type="radio" name="stup" value="экспресс" checked><span><b id="optExpTitle">Разбор сметы — 2&nbsp;900&nbsp;₽</b><br>Арифметика, единицы, повторы, работа без материала по всей смете из ЕИС. Сразу после оплаты.</span></label>
           <label class="nopt"><input type="radio" name="stup" value="сверка"><span><b id="optSvTitle">Полная сверка с проектом — 9 900 ₽ (до 50 млн) · 14 900 ₽ (до 100 млн)</b><br><span id="optSvDesc">Смета против читаемых чертежей PDF и дефектной ведомости с вопросами заказчику. Оплата — только после бесплатного показа сводки с 1 примером.</span></span></label>
         </div>
         <div id="uploadStepBox" class="upload-callout" hidden>
@@ -224,25 +224,6 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
           <a class="btn" id="goProverkaBtn" href="https://app.sverka-smet.ru/proverka">Загрузить чертежи и смету для сверки →</a>
         </div>
         <p class="next-nosmeta" id="nextNoSmeta" hidden>В открытых файлах этой закупки локальная смета не прикреплена отдельным файлом — если она есть у вас отдельно или внутри архива проекта, загрузите файлы в <a href="https://app.sverka-smet.ru/proverka">кабинет проверки</a>.</p>
-        <div class="pasport-faq" id="pasportFaq">
-          <h4>Частые вопросы</h4>
-          <details>
-            <summary>Где взять локальную смету (ЛСР), если в открытых файлах её нет?</summary>
-            <p>Обычно ЛСР лежит внутри архива «Проектная документация» (.rar / .zip) в карточке закупки ЕИС либо в разделе «Смета на строительство / капремонт». Скачайте архив, распакуйте и загрузите ЛСР в кабинет проверки.</p>
-          </details>
-          <details>
-            <summary>Подойдут ли файлы ГРАНД-Смета (.gsfx) или PDF вместо Excel?</summary>
-            <p>Да. Кабинет проверки принимает Excel (.xlsx / .xls), ГРАНД-Смета (.gsfx) и PDF (в том числе читаемые чертежи и спецификации). Если документ отсканирован — система предупредит об этом до оплаты.</p>
-          </details>
-          <details>
-            <summary>Что я получу после оплаты и когда оплачивать?</summary>
-            <p><b>Проверка только сметы (2 900 ₽)</b> — разбор арифметики, единиц, повторов и работ без материалов. <b>Полная сверка с проектом (от 9 900 ₽)</b> — оплата только после бесплатной проверки читаемости файлов и показа сводки.</p>
-          </details>
-          <details>
-            <summary>Как получить чек и закрывающие документы?</summary>
-            <p>Оплата проходит через защищённую страницу Т-Банка (карта или СБП). Кассовый чек автоматически приходит на указанную почту сразу после оплаты.</p>
-          </details>
-        </div>
         <form id="orderForm" action="https://app.sverka-smet.ru/zayavka" method="POST">
           <input type="hidden" name="_subject" id="orderSubj" value="ЗАЯВКА С САЙТА — экспресс-проверка сметы">
           <input type="hidden" name="_next" value="https://sverka-smet.ru/spasibo.html">
@@ -774,19 +755,16 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
         <div class="scard hot">
           <div>
             <div class="eyebrow">Лёгкий вход</div>
-            <h3>Экспресс-смета или 1 раздел</h3>
-            <div class="sprice">2 900 ₽</div>
-            <div class="sterm">До 1 рабочего дня после оплаты</div>
+            <h3>Разбор сметы</h3>
+            <div class="sprice">2&nbsp;900&nbsp;₽</div>
+            <div class="sterm">Сразу после оплаты</div>
             <ul>
-              <li>Проверка сметы по номеру ЕИС либо сверка одного раздела с чертежом PDF.</li>
               <li>Арифметика, пустые разделы, работы без материалов, сбои единиц и скачки цен.</li>
+              <li>По номеру ЕИС либо загруженным файлам сметы.</li>
               <li><b>Засчитывается</b> в сверку объекта при заказе в течение 30 дней.</li>
             </ul>
           </div>
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <a class="btn" href="#radarForm">По номеру ЕИС</a>
-            <a class="btn btn-ghost btn-sm" href="https://app.sverka-smet.ru/proverka">Загрузить 1 раздел</a>
-          </div>
+          <a class="btn" href="#radarForm">Проверить смету</a>
         </div>
 
         <div class="scard">
@@ -1454,36 +1432,6 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
       if (location.hash === '#expertBox') showExpertBox();
     });
   }
-})();
-</script>
-<button class="lupa-fab" id="lupaFab" type="button" aria-label="С чего начать — быстрый проводник" aria-expanded="false" aria-controls="lupaPop">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
-    <circle cx="11" cy="11" r="6.5"/>
-    <circle cx="11" cy="11" r="2.2" stroke="#e8725a"/>
-    <path d="M16.2 16.2L20.5 20.5"/>
-  </svg>
-</button>
-<div class="lupa-popover" id="lupaPop" hidden>
-  <div class="lupa-pop-head">
-    <b>С чего начать?</b>
-    <button class="lupa-close" id="lupaClose" type="button" aria-label="Закрыть">×</button>
-  </div>
-  <p>Работаем и до торгов, и на действующем контракте. Выберите свой вход:</p>
-  <div class="lupa-actions">
-    <a href="#radarForm" data-lupa-close>Проверить номер ЕИС <span>0 ₽</span></a>
-    <a href="https://app.sverka-smet.ru/proverka">Загрузить PDF и смету <span>→</span></a>
-    <a href="primer-sad.html">Посмотреть живой пример <span>→</span></a>
-  </div>
-</div>
-
-<script>
-(function(){
-  var fab = document.getElementById('lupaFab'), pop = document.getElementById('lupaPop'), cls = document.getElementById('lupaClose');
-  if (!fab || !pop) return;
-  function set(open){ pop.hidden = !open; fab.setAttribute('aria-expanded', open ? 'true' : 'false'); }
-  fab.addEventListener('click', function(){ set(pop.hidden); });
-  if (cls) cls.addEventListener('click', function(){ set(false); });
-  pop.querySelectorAll('[data-lupa-close]').forEach(function(a){ a.addEventListener('click', function(){ set(false); }); });
 })();
 </script>
 <script src="sito-teaser.js?v=20261225e" defer></script>
