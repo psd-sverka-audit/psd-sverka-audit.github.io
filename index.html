@@ -200,45 +200,18 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
       </div>
       <article class="pasport" id="resBody" hidden></article>
       <div class="next" id="resNext" hidden>
-        <h3>Что дальше по этой закупке</h3>
         <div class="eispull-box" id="eisPullBox">
-          <div class="eispull-prices">
-            <div><b>Разбор сметы — 2&nbsp;900&nbsp;₽</b><br>Арифметика, единицы, повторы, работа без материала</div>
-            <div><b>Полная сверка с проектом — от 9 900 ₽</b><br>Смета против чертежей и дефектной ведомости · 5 файлов</div>
-          </div>
-          <p class="eispull-desc">Загружать ничего не нужно: мы сами скачаем и проверим весь пакет из ЕИС (включая архивы проекта). <b>Оплата — только после бесплатной сводки</b>, когда подтвердим, что файлы читаются.</p>
+          <div class="eyebrow" style="margin-bottom:6px">Следующий шаг</div>
+          <h3 style="margin:0 0 6px">Проверим смету и проект из ЕИС бесплатно</h3>
+          <p class="eispull-desc" style="margin:0 0 12px">Сами скачаем документацию и архивы, проверим читаемость и покажем найденные риски до оплаты. Разбор сметы — <b>2&nbsp;900&nbsp;₽</b> · полная сверка объекта — <b>от&nbsp;9&nbsp;900&nbsp;₽</b>.</p>
           <div class="eispull-row">
-            <input type="email" id="eisPullEmail" placeholder="Эл. почта — пришлём ссылку на сводку (необязательно)">
-            <button type="button" class="btn" id="eisPullBtn">Проверить документы из ЕИС — 0 ₽</button>
+            <input type="email" id="eisPullEmail" placeholder="Эл. почта — пришлём ссылку (необязательно)">
+            <button type="button" class="btn" id="eisPullBtn">Проверить документы из ЕИС — 0&nbsp;₽</button>
           </div>
           <div class="eispull-status" id="eisPullStatus" hidden></div>
           <div class="eispull-result" id="eisPullResult" hidden></div>
-          <p class="eispull-alt">У вас свежие файлы не из ЕИС? <a href="https://app.sverka-smet.ru/proverka">Загрузить в кабинет проверки →</a></p>
+          <p class="eispull-alt">Свои файлы не из ЕИС? <a href="https://app.sverka-smet.ru/proverka">Загрузить в кабинет →</a></p>
         </div>
-        <div class="next-grid" id="nextPaid">
-          <label class="nopt"><input type="radio" name="stup" value="экспресс" checked><span><b id="optExpTitle">Разбор сметы — 2&nbsp;900&nbsp;₽</b><br>Арифметика, единицы, повторы, работа без материала по всей смете из ЕИС. Сразу после оплаты.</span></label>
-          <label class="nopt"><input type="radio" name="stup" value="сверка"><span><b id="optSvTitle">Полная сверка с проектом — 9 900 ₽ (до 50 млн) · 14 900 ₽ (до 100 млн)</b><br><span id="optSvDesc">Смета против читаемых чертежей PDF и дефектной ведомости с вопросами заказчику. Оплата — только после бесплатного показа сводки с 1 примером.</span></span></label>
-        </div>
-        <div id="uploadStepBox" class="upload-callout" hidden>
-          <p><b>В ЕИС часто нет рабочих чертежей.</b> Загрузите PDF раздела и смету — обычно за 15–90 секунд бесплатно проверим читаемость и покажем сводку до оплаты (по читаемой спецификации — с 1 найденным расхождением на чертеже).</p>
-          <a class="btn" id="goProverkaBtn" href="https://app.sverka-smet.ru/proverka">Загрузить чертежи и смету для сверки →</a>
-        </div>
-        <p class="next-nosmeta" id="nextNoSmeta" hidden>В открытых файлах этой закупки локальная смета не прикреплена отдельным файлом — если она есть у вас отдельно или внутри архива проекта, загрузите файлы в <a href="https://app.sverka-smet.ru/proverka">кабинет проверки</a>.</p>
-        <form id="orderForm" action="https://app.sverka-smet.ru/zayavka" method="POST">
-          <input type="hidden" name="_subject" id="orderSubj" value="ЗАЯВКА С САЙТА — экспресс-проверка сметы">
-          <input type="hidden" name="_next" value="https://sverka-smet.ru/spasibo.html">
-          <input type="hidden" name="Закупка" id="orderNomer">
-          <input type="hidden" name="Ступень" id="orderStup" value="экспресс">
-          <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Не заполняйте это поле<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-          <div class="radar-grid-2">
-            <input type="text" name="Контакт" required placeholder="Эл. почта — сюда придёт отчёт и чек (или телефон +7...)">
-            <button class="btn" type="submit" id="orderBtn">Перейти к оплате — 2 900 ₽</button>
-          </div>
-          <div class="radar-sub">
-            <label><input type="checkbox" name="Согласие" value="да" required> Согласие с <a href="politika.html" target="_blank">политикой обработки данных</a></label>
-            <span id="orderHint">Откроется защищённая страница оплаты (карта любого банка или СБП), кассовый чек придёт на указанный контакт.</span>
-          </div>
-        </form>
       </div>
     </div>
   </div>
@@ -1138,30 +1111,12 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
       window.__sitoPasportNomer = nomer;
       risovat(rawText);
       var act = $('pasportActions'); if (act) act.hidden = false;
-      $('orderNomer').value = nomer;
       curExp = d.цена_экспресс || 2900;
       curTarif = d.тариф_сверки || null;
-      var expT = $('optExpTitle'), svT = $('optSvTitle'), svD = $('optSvDesc');
-      if (expT) expT.textContent = 'Проверка только сметы — ' + rub(curExp);
-      if (svT && svD){
-        if (curTarif === 9900){
-          svT.textContent = 'Полная сверка с проектом — ' + rub(9900) + ' (контракт до 50 млн ₽)';
-          svD.textContent = 'Сначала проверим файлы бесплатно и покажем сводку с 1 примером. Оплата открывается только после подтверждения читаемости.';
-        } else if (curTarif === 14900){
-          svT.textContent = 'Полная сверка с проектом — ' + rub(14900) + ' (контракт 50–100 млн ₽)';
-          svD.textContent = 'Сначала проверим файлы бесплатно и покажем сводку с 1 примером. Оплата открывается только после подтверждения читаемости.';
-        } else {
-          svT.textContent = 'Полная сверка с проектом — по заявке (расчёт за 1 рабочий день)';
-          svD.textContent = 'Контракт свыше 100 млн ₽ или цена не указана в карточке: оцениваем документы и отвечаем со стоимостью и сроком в течение рабочего дня до оплаты.';
-        }
-      }
-      var est = d.смета_есть !== false;
-      if (est) document.querySelector('input[name="stup"]:checked').dispatchEvent(new Event('change'));
-      $('nextPaid').hidden = !est; $('orderForm').hidden = !est; $('nextNoSmeta').hidden = true;
       var epStatus = $('eisPullStatus'), epRes = $('eisPullResult'), epBtn = $('eisPullBtn');
       if (epStatus) { epStatus.hidden = true; epStatus.textContent = ''; }
       if (epRes) { epRes.hidden = true; epRes.innerHTML = ''; }
-      if (epBtn) { epBtn.disabled = false; epBtn.textContent = 'Проверить документы из ЕИС — 0 ₽'; }
+      if (epBtn) { epBtn.disabled = false; epBtn.textContent = 'Проверить документы из ЕИС — 0\u00a0₽'; }
       next.hidden = false;
       goal('pasport_gotov');
       return;
@@ -1170,16 +1125,6 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
       stop(); wait.hidden = true;
       rerr.textContent = d.почему || 'Не получилось. Попробуйте ещё раз.';
       rerr.hidden = false;
-      if (/вручную/.test(rerr.textContent)){
-        $('orderNomer').value = nomer; $('nextPaid').hidden = true; $('nextNoSmeta').hidden = true;
-        $('orderSubj').value = 'ЗАЯВКА С САЙТА — паспорт не собрался, просит вручную';
-        $('orderStup').value = 'паспорт вручную'; $('orderBtn').textContent = 'Прислать паспорт — 0 ₽';
-        var hEl = $('orderHint');
-        if (hEl) hEl.textContent = 'Без оплаты. Пришлём бесплатный паспорт закупки на указанный контакт.';
-        var cEl = $('orderForm').querySelector('input[name="Контакт"]');
-        if (cEl) cEl.placeholder = 'Эл. почта или телефон +7... — сюда пришлём бесплатный паспорт';
-        $('orderForm').hidden = false; next.hidden = false;
-      }
       return;
     }
     var sec = (Date.now() - started) / 1000;
@@ -1224,35 +1169,6 @@ try{ym(ID,'reachGoal',n,{},go)}catch(x){}setTimeout(go,1000);},true);})();</scri
         timer = setTimeout(function(){ oprosit(d.id, nomer); }, 3000);
       })
       .catch(function(){ pokazat({статус:'ошибка', почему:'Сервер не ответил. Проверьте связь и попробуйте ещё раз через минуту.'}, nomer); });
-  });
-
-  Array.prototype.forEach.call(document.querySelectorAll('input[name=stup]'), function(r){
-    r.addEventListener('change', function(){
-      var sv = r.value === 'сверка';
-      var hintEl = $('orderHint');
-      var upBox = $('uploadStepBox');
-      if (!sv){
-        if (upBox) upBox.hidden = true;
-        $('orderStup').value = 'экспресс';
-        $('orderSubj').value = 'ЗАЯВКА С САЙТА — экспресс-проверка сметы';
-        $('orderBtn').textContent = 'Перейти к оплате — ' + rub(curExp);
-        if (hintEl) hintEl.textContent = 'Откроется защищённая страница оплаты (карта любого банка или СБП), кассовый чек придёт на указанный контакт.';
-        var cExp = $('orderForm').querySelector('input[name="Контакт"]');
-        if (cExp) cExp.placeholder = 'Эл. почта — сюда придёт отчёт и чек (или телефон +7...)';
-      } else {
-        $('orderStup').value = 'сверка';
-        if (upBox) upBox.hidden = false;
-        if (curTarif){
-          $('orderSubj').value = 'ЗАЯВКА С САЙТА — помощь с комплектом для сверки (' + rub(curTarif) + ')';
-          $('orderBtn').textContent = 'Или оставить контакт — поможем с комплектом';
-          if (hintEl) hintEl.textContent = 'Без оплаты сейчас. Оплата сверки с проектом открывается только после загрузки ваших чертежей и бесплатного показа сводки.';
-        } else {
-          $('orderSubj').value = 'ЗАЯВКА С САЙТА — сверка с проектом, расчёт цены';
-          $('orderBtn').textContent = 'Запросить расчёт';
-          if (hintEl) hintEl.textContent = 'Ответим туда, куда вы написали, со стоимостью и сроком в течение рабочего дня. Звонить без вашей просьбы не будем.';
-        }
-      }
-    });
   });
 
   var epBtn = $('eisPullBtn'), epEmail = $('eisPullEmail'), epStatus = $('eisPullStatus'), epRes = $('eisPullResult');
