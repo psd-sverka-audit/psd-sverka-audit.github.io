@@ -2200,3 +2200,12 @@ section[id], main[id], #res { scroll-margin-top: 28px; }
 @media (max-width: 720px) {
   .xr-target-ring { width: 92px; height: 92px; font-size: 9px; }
 }
+
+/* Cold audit 2026-12-29: print visibility for .reveal + calm 1-CTA mobile fold */
+@media print {
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .m-sticky { display: none !important; }
+}
+@media (max-width: 560px) {
+  .site-top .top-actions .btn:not(.btn-ghost) { display: none; }
+}
